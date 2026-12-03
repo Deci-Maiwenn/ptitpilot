@@ -27,13 +27,13 @@
 
 ## La preuve
 Titre : Un projet fondé sur des constats réels.
-- 4 ans d'expérience en crèche : une connaissance directe du quotidien des professionnelles et de leurs contraintes.
+- Expérience en crèche : une connaissance directe du quotidien des professionnelles et de leurs contraintes.
 - Des témoignages publics : des professionnelles de la petite enfance évoquent les difficultés liées au manque de temps et aux transmissions papier.
 - Une étude de terrain : une expérimentation menée à Marseillan par l'ANCT et beta.gouv en 2021 a notamment relevé la multiplication des supports papier dans les structures.
 
 Sources :
-- Témoignage d'une éducatrice spécialisée – Les Pros de la Petite Enfance
-- Étude ANCT / beta.gouv – Marseillan
+- [Témoignage d'une éducatrice spécialisée – Les Pros de la Petite Enfance](https://www.lesprosdelapetiteenfance.fr/article/temoignage-dannabelle-s-educatrice-nous-navons-pas-de-temps-pour-penser-reflechir/)
+- [Étude ANCT / beta.gouv – Marseillan](https://www.beta.gouv.fr/startups/anct-pni-22.html)
 
 ## Le prix
 **Prix :** Tarif envisagé : 45 € HT par mois et par établissement (hypothèse à tester auprès de crèches, non encore commercialisée).
@@ -57,3 +57,13 @@ R : La recherche s’appuie sur plusieurs critères : âge, envies et état des 
 **Phrase :** Et si les transmissions et la préparation des activités tenaient enfin dans un seul outil pensé pour la vie en section ?
 
 **Bouton :** Prévenez-moi du lancement
+
+## Liste d’attente
+
+**Titre :** Liste d’attente
+
+**Champ :** Votre e-mail
+
+**Bouton :** Prévenez-moi du lancement
+
+**Mention :** Votre e-mail sert uniquement à vous prévenir du lancement de P'titPilot. Pour le faire supprimer, utilisez l’adresse de contact affichée sous le formulaire.

@@ -65,3 +65,75 @@ Recherche effectuée le 2 décembre 2026 sur la classification de Nice, 13e édi
 - INPI, [Choix des produits et services pour ma marque](https://www.inpi.fr/realiser-demarches/propriete-intellectuelle/choix-produits-et-services-pour-ma-marque).
 
 *Note : cette identification est une orientation de classement pour le projet, pas un avis juridique ni une vérification de disponibilité de marque. Le choix final des libellés et des classes dépend des produits et services réellement proposés lors du dépôt.*
+
+## Retours du mardi
+
+Les fiches de présentation restent à recueillir. Il faudra noter le nombre de fiches, le doute le plus fréquent et le point fort le plus cité.
+
+Première correction issue de la relecture du site : clarifier ce qui est proposé aujourd’hui. Tous les boutons disent désormais « Prévenez-moi du lancement » et ouvrent la liste d’attente. Le prix reste présenté comme une hypothèse.
+
+## Mon nom
+
+Pistes gardées pour le tri : **P’titPilot**, **NidClair**, **CapSection**, CrècheRepère, CapÉveil, NidTempo et ÉveilRepère.
+
+Pistes écartées : CahierCrèche et SaisieCrèche mettent l’accent sur la saisie seule. JeuxDeCrèche, AtelierNid et RécréNid évoquent surtout les activités. SuiviBébé et BabySuivi limitent la cible aux bébés. Nid360, Créch’App, NidoLink et KriCh sont plus difficiles à dicter. Le Petit Classeur évoque un support papier. CrècheTout promet un périmètre trop large.
+
+### Test du téléphone
+
+Trois personnes extérieures au projet doivent entendre chaque nom une fois. Pour chacune, relever la demande de répétition éventuelle, la graphie produite et la réponse à « À ton avis, ça vend quoi ? ».
+
+| Finaliste | Graphies correctes | Interprétation et répétitions |
+|---|---:|---|
+| P’titPilot | À mesurer sur 3 | À relever |
+| NidClair | À mesurer sur 3 | À relever |
+| CapSection | À mesurer sur 3 | À relever |
+
+### Vérifications du 3 décembre 2026
+
+| Nom | Domaines .fr et .com | Recherche publique | DATA INPI |
+|---|---|---|---|
+| P’titPilot | Aucun enregistrement trouvé pour `ptitpilot.fr` et `ptitpilot.com`. | Le nom est utilisé par le projet sur GitHub. La recherche a aussi fait remonter une crèche appelée « Les Petits Pilotes ». Identifiants sociaux à vérifier directement sur les plateformes. | Aucun résultat dans la requête groupée pour les graphies recherchées. |
+| NidClair | `nidclair.fr` est enregistré. Aucun enregistrement trouvé pour `nidclair.com`. | Recherche sur les réseaux à compléter. | Aucun résultat dans la requête groupée. |
+| CapSection | Aucun enregistrement trouvé pour `capsection.fr`. `capsection.com` est enregistré. | Recherche sur les réseaux à compléter. | Aucun résultat dans la requête groupée. |
+
+La recherche [DATA INPI](https://data.inpi.fr/recherche_avancee/marques) a porté sur les marques françaises, européennes et internationales en vigueur, avec `PtitPilot OU "P'titPilot" OU NidClair OU CapSection`. Pour les domaines, les vérifications s’appuient sur les registres de [l’Afnic](https://rdap.nic.fr/domain/ptitpilot.fr), de [Verisign](https://rdap.verisign.com/com/v1/domain/ptitpilot.com) et du [.xyz](https://rdap.centralnic.com/xyz/domain/ptitpilot.xyz). Le registre .xyz ne renvoie aucun enregistrement pour `ptitpilot.xyz`, `nidclair.xyz` ni `capsection.xyz`. Le tarif et la possibilité de réservation restent à vérifier auprès d’OVHcloud.
+
+**Nom retenu pour la page : P'titPilot.** Le nom associe la petite enfance à l’idée de guider l’équipe au quotidien. Le test de dictée permettra de mesurer l’effet de l’apostrophe.
+
+## Ma promesse
+
+**Titre** — Le quotidien en crèche, mieux organisé.
+
+**Sous-titre** — P'titPilot réunit les transmissions, le suivi des enfants et la recherche d’activités dans un seul outil professionnel, accessible directement depuis la section.
+
+**Test des cinq secondes** — À réaliser auprès d’une personne d’un autre groupe. Relever ses réponses mot pour mot aux questions « Ça vend quoi ? » et « À qui ? ».
+
+## Première version de la page
+
+FLAG-A1-72017bf
+
+[Capture de la première version ouverte dans le navigateur](preuves/a1/1280x800.png)
+
+## Relecture à plusieurs agents
+
+| Relecteur | Défauts signalés | Défauts confirmés |
+|---|---:|---:|
+| Accessibilité et mobile | 4 | 4 |
+| Parcours et contenu | 5 | 5 |
+
+Sept défauts distincts après regroupement. Le titre principal et le nom de la section d’inscription ont été signalés par les deux agents. Un point moins visible était le nom annoncé par le lecteur d’écran : « Inscription bientôt disponible », alors que le formulaire était déjà présent.
+
+- Les boutons annoncent tous la liste d’attente et le titre principal reprend la promesse. Commit `d622a8d`.
+- La section annonce « Liste d’attente » et le champ reconnaît l’adresse e-mail pour la saisie automatique. Commit `3f070ae`.
+
+## Publication du mardi
+
+**Brouillon LinkedIn**
+
+Je construis P’titPilot, un outil pensé pour les équipes de crèche. En travaillant sur la première page, j’ai repéré un décalage : le bouton proposait une démonstration, alors que le formulaire ouvrait une liste d’attente. J’ai clarifié le bouton et rendu le prix envisagé visible sur téléphone.
+
+L’idée est de retrouver les transmissions, le suivi des enfants et les activités adaptées au groupe depuis la section.
+
+Si vous travaillez en crèche, laquelle de ces tâches vous prend le plus de temps aujourd’hui : retrouver une transmission, noter une arrivée ou préparer une activité avec le matériel disponible ?
+
+Lien de la page, lien de la publication et nombre d’inscriptions hors tests : à renseigner après mise en ligne et publication.

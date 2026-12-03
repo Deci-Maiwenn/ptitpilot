@@ -328,6 +328,10 @@ a {
 
 /* --- Le prix -------------------------------------------------------------- */
 
+.price {
+  scroll-margin-top: 68px;
+}
+
 .price-card {
   padding: 1.75rem;
   background: var(--beige);

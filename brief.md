@@ -1,7 +1,7 @@
-# Brief — page d'accueil de P’tit’Pilot
+# Brief — page d'accueil de P’titPilot
 
 ## Contexte
-P’tit’Pilot est un logiciel professionnel en ligne, accessible par abonnement, destiné aux établissements d'accueil du jeune enfant (EAJE), notamment aux crèches et micro-crèches.
+P’titPilot est un logiciel professionnel en ligne, accessible par abonnement, destiné aux établissements d'accueil du jeune enfant (EAJE), notamment aux crèches et micro-crèches.
 
 Il centralise les transmissions et le suivi quotidien des enfants, facilite l'enregistrement des arrivées et des départs et aide les professionnelles à trouver des activités adaptées à leur groupe et au matériel disponible.
 
@@ -26,12 +26,12 @@ Utilise le texte de contenu.md, à la lettre, dans l'ordre des sections.
 
 Ne réécris rien, ne reformule rien et n'ajoute aucune phrase.
 
-La page doit présenter les deux dimensions principales de P’tit’Pilot :
+La page doit présenter les deux dimensions principales de P’titPilot :
 - Les transmissions et le suivi quotidien des enfants.
 - La recherche et la préparation d'activités adaptées aux envies, à l'état des enfants et au matériel disponible.
 
 ## Technique
-- Deux fichiers seulement : index.html et style.css, à la racine.
+- Page et styles à la racine dans `index.html` et `style.css`, accompagnés d’un favicon et d’une image de partage.
 - HTML et CSS simples.
 - Aucun framework, aucune dépendance, aucun fichier package.json, aucune étape de construction.
 - Pensé d'abord pour un écran de téléphone (375 px de large), puis adapté aux écrans larges.
@@ -63,7 +63,7 @@ Interdits
 - Aucune image ou ressource chargée depuis un autre site.
 - Aucun « Lorem ipsum ».
 - Aucun mot de passe ni clé API dans les fichiers.
-- Ne pas présenter P’tit’Pilot comme un logiciel déjà commercialisé ou utilisé par des établissements.
+- Ne pas présenter P’titPilot comme un logiciel déjà commercialisé ou utilisé par des établissements.
 - Le formulaire demande uniquement l’adresse e-mail.
 ## Identité
 - Univers visuel : doux, moderne et professionnel. L'identité doit inspirer confiance aux directions et aux équipes de crèche, tout en conservant une touche chaleureuse et accessible.
