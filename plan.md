@@ -61,3 +61,36 @@ Les étapes 1 à 4 passent dans Edge à 375 px : sélection du profil et de la d
 La vue de section affiche désormais tous les enfants et les catégories renseignées pour la date sélectionnée. L’accueil, l’ajout d’une note et l’ouverture de la fiche sont accessibles depuis chaque ligne. Les événements facultatifs restent signalés par un tiret quand aucune note n’a été saisie.
 
 Après vérification, l’équipe peut marquer la fiche comme relue. Une nouvelle saisie ou une correction retire ce statut pour qu’elle soit vérifiée de nouveau avant le départ. Testé en local à 375 px : la relecture est conservée après rechargement et reste propre à chaque enfant et chaque date.
+
+### Essais de la porteuse du projet
+
+| Situation | Résultat observé |
+|---|---|
+| Passer d’un enfant à l’autre après une saisie | Chaque note reste sur la bonne fiche. |
+| Corriger une note sur une fiche relue | La fiche concernée repasse au statut « À relire ». |
+| Changer de fiche avec une note non enregistrée | La démo demande de confirmer la sortie sans enregistrer ou d’annuler le changement de fiche. |
+
+## E1 — Test à plusieurs agents
+
+| Relecture indépendante | Signalements |
+|---|---:|
+| Stockage et fiabilité des saisies | 3 |
+| Parcours de l’équipe | 4 |
+| Accessibilité et usage mobile | 4 |
+
+Six comportements distincts ont été reproduits dans Edge. Deux signalements sur la perte entre onglets et deux sur l’absence de contexte dans l’action rapide décrivaient les mêmes défauts. La capture du chapitre 7 documente volontairement la version de ce chapitre.
+
+Le défaut qui avait échappé au premier essai était la perte de données entre onglets : chaque onglet écrivait sa propre copie des fiches, même si une autre saisie avait été enregistrée depuis l’ouverture de la page.
+
+| Défaut corrigé | Vérification après correction | Commit |
+|---|---|---|
+| Une saisie pouvait effacer le contenu enregistré par un autre onglet. | Dans Edge, deux onglets ajoutent une note simultanément sur la même fiche. Les deux notes restent présentes, ainsi qu’une saisie sur une autre fiche. | `2d49cd4` |
+| Cliquer sur « Ajouter une note » pendant une modification pouvait remplacer la note ouverte. | Ouvrir la modification d’une note puis choisir « Ajouter une note » pour le même enfant. Enregistrer et vérifier que la note initiale et la nouvelle sont présentes. | `d67ff05` |
+
+### Plus tard
+
+- Conserver le statut « Relue » lors d’un enregistrement à l’identique.
+- Demander un détail lorsque l’accueil est marqué « À préciser ».
+- Aligner le contrôle de la durée d’une sieste et le message affiché quand les deux heures sont identiques.
+- Rappeler l’enfant et la date dans le formulaire ouvert par une action rapide.
+- Vérifier la protection du brouillon lors d’un retour à l’accueil ou d’un rechargement, puis la visibilité et l’annonce du résultat de l’enregistrement sur téléphone.
