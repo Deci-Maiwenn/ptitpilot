@@ -1,0 +1,239 @@
+.transmissions {
+  background: var(--sage-50);
+}
+
+.transmissions [hidden] {
+  display: none !important;
+}
+
+.app-header {
+  background: var(--ivory);
+  border-bottom: 1px solid var(--border);
+}
+
+.app-header-inner,
+.app-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.app-header-inner {
+  min-height: 64px;
+  justify-content: space-between;
+}
+
+.app-header a {
+  padding-block: 0.625rem;
+}
+
+.workspace {
+  max-width: 1040px;
+  padding-block: clamp(1.75rem, 5vw, 4rem);
+}
+
+.workspace h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin-bottom: 0.45rem;
+}
+
+.demo-note {
+  max-width: 62ch;
+  margin-bottom: 1.5rem;
+  color: var(--muted);
+}
+
+.workspace-grid {
+  display: grid;
+  gap: 1rem;
+  align-items: start;
+}
+
+.profile-picker,
+.day-sheet {
+  min-width: 0;
+  border: 1px solid var(--sage-300);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.profile-picker,
+.sheet-header,
+.sheet-section {
+  padding: clamp(1rem, 3vw, 1.75rem);
+}
+
+.profile-picker h2 {
+  font-size: 1.15rem;
+  margin-bottom: 1rem;
+}
+
+.sheet-header {
+  background: var(--ivory);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.sheet-header p,
+.sheet-section > p {
+  color: var(--muted);
+}
+
+.sheet-section {
+  border-top: 1px solid var(--border);
+}
+
+.sheet-section h3 {
+  font-size: 1.25rem;
+}
+
+#arrival-summary {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.transmissions label {
+  display: grid;
+  gap: 0.3rem;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.profile-picker input,
+.profile-picker select {
+  margin-bottom: 0.8rem;
+}
+
+.profile-picker input:last-child {
+  margin-bottom: 0;
+}
+
+.transmissions input,
+.transmissions select,
+.transmissions textarea {
+  min-width: 0;
+  width: 100%;
+  min-height: 46px;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--sage-700);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.transmissions textarea {
+  resize: vertical;
+}
+
+.transmissions :is(select, textarea):focus-visible {
+  outline: 3px solid var(--sage-800);
+  outline-offset: 3px;
+}
+
+.sheet-section details {
+  margin-block: 0.65rem 1rem;
+}
+
+.sheet-section summary,
+.text-button {
+  min-height: 44px;
+  padding: 0.5rem 0;
+  color: var(--sage-800);
+  font-weight: 700;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.sheet-section summary span,
+.text-button {
+  text-decoration: underline;
+}
+
+.sheet-section form,
+.field-pair {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.sheet-section form {
+  padding: 0.9rem;
+  border: 1px solid var(--sage-300);
+  border-radius: var(--radius-small);
+  background: var(--sage-50);
+}
+
+.sheet-section .btn {
+  cursor: pointer;
+  width: 100%;
+  padding-inline: 0.65rem;
+  box-shadow: none;
+}
+
+.text-button {
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+#feedback {
+  margin: 0.9rem 0 0;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--sage-300);
+  border-radius: 8px;
+  background: var(--sage-50);
+  color: var(--sage-900);
+}
+
+.form-error {
+  color: #842e20;
+  margin: 0;
+}
+
+.event-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.event-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: 0.35rem 0.8rem;
+  align-items: start;
+  padding-block: 0.85rem;
+  border-top: 1px solid var(--border);
+}
+
+.event-item h4 {
+  margin: 0.2rem 0 0;
+}
+
+.event-item time {
+  color: var(--sage-800);
+  font-variant-numeric: tabular-nums;
+}
+
+.event-item p {
+  margin: 0.25rem 0 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+@media (min-width: 600px) {
+  .field-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sheet-section .btn {
+    width: auto;
+    justify-self: start;
+    padding-inline: 1rem;
+  }
+}
+
+@media (min-width: 760px) {
+  .workspace-grid {
+    grid-template-columns: minmax(210px, 1fr) minmax(0, 2.8fr);
+  }
+}

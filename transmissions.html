@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f4f0e7">
+  <title>Transmissions — P’titPilot</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="transmissions.css">
+  <script src="transmissions.js" defer></script>
+</head>
+<body class="transmissions">
+  <header class="app-header">
+    <div class="container app-header-inner">
+      <a class="brand app-brand" href="index.html">
+        <img src="favicon.svg" width="32" height="32" alt="">
+        P’titPilot
+      </a>
+      <a href="index.html">Retour à l’accueil</a>
+    </div>
+  </header>
+
+  <main class="container workspace">
+    <h1>Transmissions</h1>
+    <p class="demo-note">Démo avec des profils fictifs. Saisissez uniquement des exemples inventés. Les notes restent dans ce navigateur.</p>
+    <noscript><p>Activez JavaScript pour ouvrir les fiches et enregistrer les transmissions.</p></noscript>
+    <div class="workspace-grid">
+      <aside class="profile-picker" aria-labelledby="section-title">
+        <h2 id="section-title">Ma section</h2>
+        <label for="child">Enfant</label>
+        <select id="child">
+          <option value="alma">Alma · 10 mois</option>
+          <option value="noe">Noé · 2 ans</option>
+          <option value="lina">Lina · 3 ans</option>
+        </select>
+        <label for="day">Date de la fiche</label>
+        <input id="day" type="date" required>
+      </aside>
+
+      <section class="day-sheet" aria-labelledby="sheet-title">
+        <div class="sheet-header">
+          <h2 id="sheet-title">Fiche de la journée</h2>
+          <p id="sheet-date"></p>
+          <p id="feedback" role="status" hidden></p>
+        </div>
+        <section class="sheet-section" aria-labelledby="arrival-title">
+          <h3 id="arrival-title">Accueil du matin</h3>
+          <p id="arrival-summary">Aucun accueil renseigné.</p>
+          <details id="arrival-editor">
+            <summary><span id="arrival-action">Renseigner l’accueil</span></summary>
+            <form id="arrival-form" autocomplete="off">
+              <div class="field-pair">
+                <label>Heure d’arrivée<input name="time" type="time" required></label>
+                <label>État général
+                  <select name="wellbeing">
+                    <option>R.A.S.</option>
+                    <option>À préciser</option>
+                  </select>
+                </label>
+              </div>
+              <label>Sommeil signalé par la famille
+                <input name="sleep" type="text" maxlength="160" placeholder="Ex. A bien dormi">
+              </label>
+              <label>Dernier repas signalé par la famille
+                <input name="meal" type="text" maxlength="160" placeholder="Ex. A bien mangé">
+              </label>
+              <div class="field-pair">
+                <label>Heure du dernier repas<input name="mealTime" type="time"></label>
+                <label>Quantité<input name="amount" type="text" maxlength="60" placeholder="Ex. 150 mL"></label>
+              </div>
+              <label>Précisions
+                <textarea name="detail" rows="2" maxlength="500"></textarea>
+              </label>
+              <button class="btn" type="submit">Enregistrer l’accueil</button>
+            </form>
+          </details>
+        </section>
+
+        <section class="sheet-section" aria-labelledby="events-title">
+          <h3 id="events-title">Dans la journée</h3>
+          <details id="event-editor">
+            <summary><span id="event-action">Ajouter une transmission</span></summary>
+            <form id="event-form" autocomplete="off">
+              <label>Type de transmission
+                <select id="event-type" name="type">
+                  <option value="activity">Activité</option>
+                  <option value="nap">Sieste</option>
+                  <option value="meal">Repas</option>
+                  <option value="snack">Goûter</option>
+                  <option value="extra">Santé / infos supplémentaires</option>
+                </select>
+              </label>
+              <div class="field-pair">
+                <label><span id="event-time-label">Heure</span><input name="time" type="time" required></label>
+                <label id="wake-field" hidden>Heure de réveil<input name="wake" type="time" disabled></label>
+              </div>
+              <label><span id="event-note-label">Activité et anecdote</span>
+                <textarea name="note" rows="3" maxlength="500" required></textarea>
+              </label>
+              <p id="event-error" class="form-error" role="alert" hidden></p>
+              <div class="form-actions">
+                <button class="btn" type="submit">Enregistrer la transmission</button>
+                <button id="cancel-edit" class="text-button" type="button" hidden>Annuler la modification</button>
+              </div>
+            </form>
+          </details>
+          <p id="empty-events">Les transmissions ajoutées apparaîtront ici par heure.</p>
+          <ol id="event-list" class="event-list" aria-label="Transmissions de la journée"></ol>
+        </section>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
