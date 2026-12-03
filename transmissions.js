@@ -1,8 +1,10 @@
 "use strict";
 
 const storageKey = "ptitpilot-demo-transmissions-v1";
-const child = document.querySelector("#child");
 const day = document.querySelector("#day");
+const sectionList = document.querySelector("#section-list");
+const sheetTitle = document.querySelector("#sheet-title");
+const reviewed = document.querySelector("#reviewed");
 const arrivalForm = document.querySelector("#arrival-form");
 const arrivalEditor = document.querySelector("#arrival-editor");
 const eventForm = document.querySelector("#event-form");
@@ -12,6 +14,11 @@ const eventList = document.querySelector("#event-list");
 const feedback = document.querySelector("#feedback");
 const eventError = document.querySelector("#event-error");
 const cancelEdit = document.querySelector("#cancel-edit");
+const children = [
+  { id: "alma", name: "Alma", age: "10 mois" },
+  { id: "noe", name: "Noé", age: "2 ans" },
+  { id: "lina", name: "Lina", age: "3 ans" }
+];
 const category = {
   activity: { title: "Activité", note: "Activité et anecdote" },
   nap: { title: "Sieste", note: "Observation facultative" },
@@ -23,6 +30,10 @@ const category = {
 let sheets = {};
 let editingId = null;
 let storedDataError = false;
+let selectedChild = children[0];
+let selectedDate;
+let arrivalDraft = false;
+let eventDraft = false;
 
 try {
   sheets = JSON.parse(localStorage.getItem(storageKey)) ?? {};
@@ -42,12 +53,12 @@ function localDate(date) {
   ].join("-");
 }
 
-function sheetKey() {
-  return `${child.value}/${day.value}`;
+function sheetKey(child = selectedChild) {
+  return `${child.id}/${selectedDate}`;
 }
 
-function currentSheet() {
-  return sheets[sheetKey()] ?? { arrival: null, events: [] };
+function currentSheet(child) {
+  return sheets[sheetKey(child)] ?? { arrival: null, events: [], reviewed: false };
 }
 
 function inform(message) {
@@ -91,6 +102,7 @@ function renderArrival(arrival) {
   const summary = document.querySelector("#arrival-summary");
   document.querySelector("#arrival-action").textContent = arrival ? "Modifier l’accueil" : "Renseigner l’accueil";
   arrivalForm.reset();
+  arrivalDraft = false;
   if (!arrival) {
     summary.textContent = "Aucun accueil renseigné.";
     return;
@@ -126,6 +138,7 @@ function updateEventFields() {
 function resetEventEditor() {
   editingId = null;
   eventForm.reset();
+  eventDraft = false;
   eventEditor.open = false;
   document.querySelector("#event-action").textContent = "Ajouter une transmission";
   cancelEdit.hidden = true;
@@ -133,8 +146,10 @@ function resetEventEditor() {
 }
 
 function openEvent(event) {
+  if (eventDraft && !canDiscardDraft()) return;
   editingId = event.id;
   eventForm.reset();
+  eventDraft = false;
   fillForm(eventForm, event);
   updateEventFields();
   document.querySelector("#event-action").textContent = "Modifier la transmission";
@@ -179,11 +194,101 @@ function renderEvents(events) {
   }
 }
 
+function hasEntries(sheet) {
+  return Boolean(sheet.arrival) || sheet.events.length > 0;
+}
+
+function canDiscardDraft() {
+  return !(arrivalDraft || eventDraft) || window.confirm("Quitter cette saisie sans l’enregistrer ?");
+}
+
+function openSheet(child, target) {
+  if (child !== selectedChild) {
+    if (!canDiscardDraft()) return;
+    selectedChild = child;
+    showSheet();
+  }
+  if (target) {
+    target.open = true;
+    target.querySelector("summary").focus();
+    return;
+  }
+  sheetTitle.focus();
+}
+
+function renderOverview() {
+  const rows = [];
+  let reviewCount = 0;
+  for (const child of children) {
+    const sheet = currentSheet(child);
+    if (sheet.reviewed) reviewCount += 1;
+    const row = document.createElement("li");
+    row.className = "child-row";
+    row.classList.toggle("is-selected", child === selectedChild);
+
+    const header = document.createElement("div");
+    header.className = "child-row-header";
+    const heading = document.createElement("h3");
+    heading.textContent = `${child.name} · ${child.age}`;
+    const status = document.createElement("span");
+    status.className = "child-status";
+    status.classList.toggle("has-review", Boolean(sheet.reviewed));
+    status.textContent = sheet.reviewed ? "Relue" : hasEntries(sheet) ? "À relire" : "Aucune saisie";
+    header.append(heading, status);
+
+    const summary = document.createElement("dl");
+    summary.className = "child-summary";
+    const fields = [
+      ["Accueil", sheet.arrival ? clockText(sheet.arrival.time) : "—"],
+      ["Activité", sheet.events.filter((entry) => entry.type === "activity").length],
+      ["Sieste", sheet.events.filter((entry) => entry.type === "nap").length],
+      ["Repas", sheet.events.filter((entry) => entry.type === "meal").length],
+      ["Goûter", sheet.events.filter((entry) => entry.type === "snack").length],
+      ["Infos", sheet.events.filter((entry) => entry.type === "extra").length]
+    ];
+    for (const [label, value] of fields) {
+      const field = document.createElement("div");
+      const term = document.createElement("dt");
+      term.textContent = label;
+      const description = document.createElement("dd");
+      description.textContent = value || "—";
+      if (!value || value === "—") description.setAttribute("aria-label", "Aucune saisie");
+      field.append(term, description);
+      summary.append(field);
+    }
+
+    const actions = document.createElement("div");
+    actions.className = "child-actions";
+    for (const [label, target] of [
+      [sheet.arrival ? "Modifier l’accueil" : "Noter l’accueil", arrivalEditor],
+      ["Ajouter une note", eventEditor],
+      ["Voir la fiche", null]
+    ]) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "text-button";
+      button.textContent = label;
+      button.setAttribute("aria-label", `${label} pour ${child.name}`);
+      button.addEventListener("click", () => openSheet(child, target));
+      actions.append(button);
+    }
+    row.append(header, summary, actions);
+    rows.push(row);
+  }
+  document.querySelector("#review-count").textContent =
+    `${reviewCount} fiche${reviewCount > 1 ? "s" : ""} relue${reviewCount > 1 ? "s" : ""} sur ${children.length}`;
+  sectionList.replaceChildren(...rows);
+}
+
+function renderReview(sheet) {
+  reviewed.checked = Boolean(sheet.reviewed);
+  reviewed.disabled = !hasEntries(sheet);
+  renderOverview();
+}
+
 function showSheet() {
-  if (!day.reportValidity()) return;
-  const name = child.selectedOptions[0].textContent.split(" · ")[0];
-  const date = new Date(`${day.value}T12:00:00`);
-  document.querySelector("#sheet-title").textContent = `Journée de ${name}`;
+  const date = new Date(`${selectedDate}T12:00:00`);
+  sheetTitle.textContent = `Journée de ${selectedChild.name}`;
   document.querySelector("#sheet-date").textContent = new Intl.DateTimeFormat("fr-FR", {
     dateStyle: "long"
   }).format(date);
@@ -192,20 +297,27 @@ function showSheet() {
   resetEventEditor();
   renderArrival(sheet.arrival);
   renderEvents(sheet.events);
+  renderReview(sheet);
   inform(storedDataError ? "Les anciennes saisies de démonstration sont illisibles dans ce navigateur." : "");
 }
 
+arrivalForm.addEventListener("input", () => { arrivalDraft = true; });
 arrivalForm.addEventListener("submit", (event) => {
   event.preventDefault();
   const arrival = formValues(arrivalForm);
-  if (!save({ ...currentSheet(), arrival })) return;
+  const sheet = { ...currentSheet(), arrival, reviewed: false };
+  if (!save(sheet)) return;
   renderArrival(arrival);
+  renderReview(sheet);
   arrivalEditor.open = false;
   arrivalEditor.querySelector("summary").focus();
   inform("Accueil enregistré.");
 });
 
-eventForm.addEventListener("input", () => { eventError.hidden = true; });
+eventForm.addEventListener("input", () => {
+  eventDraft = true;
+  eventError.hidden = true;
+});
 eventType.addEventListener("change", updateEventFields);
 eventForm.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -228,9 +340,11 @@ eventForm.addEventListener("submit", (event) => {
   const events = editingId
     ? sheet.events.map((record) => record.id === editingId ? entry : record)
     : [...sheet.events, entry];
-  if (!save({ ...sheet, events })) return;
+  const updatedSheet = { ...sheet, events, reviewed: false };
+  if (!save(updatedSheet)) return;
   resetEventEditor();
   renderEvents(events);
+  renderReview(updatedSheet);
   eventEditor.querySelector("summary").focus();
   inform(message);
 });
@@ -239,7 +353,29 @@ cancelEdit.addEventListener("click", () => {
   resetEventEditor();
   eventEditor.querySelector("summary").focus();
 });
-child.addEventListener("change", showSheet);
-day.addEventListener("change", showSheet);
-day.value = localDate(new Date());
+reviewed.addEventListener("change", () => {
+  const sheet = currentSheet();
+  if (arrivalDraft || eventDraft) {
+    reviewed.checked = Boolean(sheet.reviewed);
+    inform("Enregistrez les modifications en cours avant de confirmer la relecture.");
+    return;
+  }
+  const updatedSheet = { ...sheet, reviewed: reviewed.checked };
+  if (!save(updatedSheet)) {
+    reviewed.checked = Boolean(sheet.reviewed);
+    return;
+  }
+  renderReview(updatedSheet);
+  inform(updatedSheet.reviewed ? "Fiche marquée comme relue." : "Fiche à relire.");
+});
+day.addEventListener("change", () => {
+  if (!day.validity.valid || !canDiscardDraft()) {
+    day.value = selectedDate;
+    return;
+  }
+  selectedDate = day.value;
+  showSheet();
+});
+selectedDate = localDate(new Date());
+day.value = selectedDate;
 showSheet();

@@ -24,24 +24,27 @@
 
   <main class="container workspace">
     <h1>Transmissions</h1>
-    <p class="demo-note">Démo avec des profils fictifs. Saisissez uniquement des exemples inventés. Les notes restent dans ce navigateur.</p>
+    <p class="demo-note">Démo avec des profils fictifs. Saisissez uniquement des exemples inventés.</p>
     <noscript><p>Activez JavaScript pour ouvrir les fiches et enregistrer les transmissions.</p></noscript>
     <div class="workspace-grid">
-      <aside class="profile-picker" aria-labelledby="section-title">
-        <h2 id="section-title">Ma section</h2>
-        <label for="child">Enfant</label>
-        <select id="child">
-          <option value="alma">Alma · 10 mois</option>
-          <option value="noe">Noé · 2 ans</option>
-          <option value="lina">Lina · 3 ans</option>
-        </select>
-        <label for="day">Date de la fiche</label>
-        <input id="day" type="date" required>
-      </aside>
+      <section id="section-overview" class="section-overview" aria-labelledby="section-title">
+        <div class="section-toolbar">
+          <div>
+            <h2 id="section-title" tabindex="-1">Ma section</h2>
+            <p id="review-count" aria-live="polite"></p>
+          </div>
+          <label for="day">Date des transmissions
+            <input id="day" type="date" required>
+          </label>
+        </div>
+        <p class="overview-help">Un tiret indique une catégorie sans saisie.</p>
+        <ul id="section-list" class="section-list"></ul>
+      </section>
 
       <section class="day-sheet" aria-labelledby="sheet-title">
         <div class="sheet-header">
-          <h2 id="sheet-title">Fiche de la journée</h2>
+          <a class="section-return" href="#section-overview">Retour à la vue de section</a>
+          <h2 id="sheet-title" tabindex="-1">Fiche de la journée</h2>
           <p id="sheet-date"></p>
           <p id="feedback" role="status" hidden></p>
         </div>
@@ -108,6 +111,14 @@
           </details>
           <p id="empty-events">Les transmissions ajoutées apparaîtront ici par heure.</p>
           <ol id="event-list" class="event-list" aria-label="Transmissions de la journée"></ol>
+        </section>
+        <section class="sheet-section sheet-review" aria-labelledby="review-title">
+          <h3 id="review-title">Avant le départ</h3>
+          <p>Relisez l’accueil et les notes de la journée avant de cocher la fiche.</p>
+          <label class="review-control">
+            <input id="reviewed" type="checkbox" disabled>
+            Fiche relue
+          </label>
         </section>
       </section>
     </div>

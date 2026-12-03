@@ -49,7 +49,7 @@
   align-items: start;
 }
 
-.profile-picker,
+.section-overview,
 .day-sheet {
   min-width: 0;
   border: 1px solid var(--sage-300);
@@ -57,15 +57,101 @@
   background: var(--surface);
 }
 
-.profile-picker,
+.section-overview,
 .sheet-header,
 .sheet-section {
   padding: clamp(1rem, 3vw, 1.75rem);
 }
 
-.profile-picker h2 {
-  font-size: 1.15rem;
-  margin-bottom: 1rem;
+.section-toolbar {
+  display: grid;
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.section-toolbar p,
+.overview-help {
+  margin-bottom: 0;
+  color: var(--muted);
+}
+
+.overview-help {
+  margin-top: 0.75rem;
+}
+
+.section-list {
+  padding: 0;
+  margin-block: 0.8rem 0;
+  list-style: none;
+}
+
+.child-row {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.85rem 0.65rem;
+  border-top: 1px solid var(--border);
+}
+
+.child-row.is-selected {
+  background: var(--sage-50);
+}
+
+.child-row-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.3rem 0.7rem;
+}
+
+.child-row-header h3 {
+  margin: 0;
+}
+
+.child-status {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.child-status.has-review {
+  color: var(--sage-800);
+  font-weight: 700;
+}
+
+.child-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.25rem 0.55rem;
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.child-summary dt {
+  color: var(--muted);
+}
+
+.child-summary dd {
+  margin: 0;
+  color: var(--text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.child-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.9rem;
+}
+
+.child-actions .text-button {
+  font-size: 0.875rem;
+}
+
+.section-return {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 0.4rem;
 }
 
 .sheet-header {
@@ -96,15 +182,6 @@
   gap: 0.3rem;
   color: var(--text);
   font-weight: 600;
-}
-
-.profile-picker input,
-.profile-picker select {
-  margin-bottom: 0.8rem;
-}
-
-.profile-picker input:last-child {
-  margin-bottom: 0;
 }
 
 .transmissions input,
@@ -142,6 +219,21 @@
   font-weight: 700;
   text-underline-offset: 0.18em;
   cursor: pointer;
+}
+
+.transmissions .review-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 44px;
+}
+
+.review-control input {
+  width: 1.15rem;
+  min-height: 0;
+  height: 1.15rem;
+  margin: 0;
+  accent-color: var(--sage-700);
 }
 
 .sheet-section summary span,
@@ -234,6 +326,6 @@
 
 @media (min-width: 760px) {
   .workspace-grid {
-    grid-template-columns: minmax(210px, 1fr) minmax(0, 2.8fr);
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
   }
 }

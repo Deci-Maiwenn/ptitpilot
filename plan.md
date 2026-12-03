@@ -55,3 +55,9 @@ FLAG-A1-4-42230d2
 Les étapes 1 à 4 passent dans Edge à 375 px : sélection du profil et de la date, accueil avec dernier repas, cinq catégories de transmission, contrôle des heures de sieste, modification d’une note et conservation après rechargement. Les fiches restent distinctes entre enfants et dates. Le lien dans le pied de page ouvre la démo en local. L’étape 5 reste à confirmer sur l’aperçu Vercel.
 
 [Capture de l’application à 375 px](preuves/jour-3-transmissions-375.png)
+
+## Ajustement après le premier essai
+
+La vue de section affiche désormais tous les enfants et les catégories renseignées pour la date sélectionnée. L’accueil, l’ajout d’une note et l’ouverture de la fiche sont accessibles depuis chaque ligne. Les événements facultatifs restent signalés par un tiret quand aucune note n’a été saisie.
+
+Après vérification, l’équipe peut marquer la fiche comme relue. Une nouvelle saisie ou une correction retire ce statut pour qu’elle soit vérifiée de nouveau avant le départ. Testé en local à 375 px : la relecture est conservée après rechargement et reste propre à chaque enfant et chaque date.
