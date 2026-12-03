@@ -136,4 +136,6 @@ L’idée est de retrouver les transmissions, le suivi des enfants et les activi
 
 Si vous travaillez en crèche, laquelle de ces tâches vous prend le plus de temps aujourd’hui : retrouver une transmission, noter une arrivée ou préparer une activité avec le matériel disponible ?
 
-Lien de la page, lien de la publication et nombre d’inscriptions hors tests : à renseigner après mise en ligne et publication.
+Page en ligne : [P’titPilot](https://ptitpilot.vercel.app/).
+
+Lien de la publication et nombre d’inscriptions hors tests : à renseigner après publication et consultation de Formspree.

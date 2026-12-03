@@ -66,12 +66,13 @@ La page affiche une mention courte sur la finalité et la suppression. Les formu
 - [x] Aucun avis client ni logo de client fictif. Le prix de 45 € HT par mois et par établissement est présenté comme une hypothèse.
 - [x] `.env` et `.env.*` sont exclus par `.gitignore`.
 - [ ] Vérifier la réception d’un envoi dans le tableau de bord Formspree et par e-mail.
-- [ ] Vérifier la console et les ressources sur le site public.
+- [x] Vérifier la page et l’image de partage sur le site public.
+- [ ] Terminer le contrôle de la console sur le site public.
 
 ## A2 — Mise en ligne et domaine
 
 - Dépôt : [Deci-Maiwenn/ptitpilot](https://github.com/Deci-Maiwenn/ptitpilot).
-- Vercel : adresse du projet à confirmer après connexion. L’adresse testée `ptitpilot.vercel.app` renvoie `DEPLOYMENT_NOT_FOUND`.
+- Vercel : [ptitpilot.vercel.app](https://ptitpilot.vercel.app/). La page a été vérifiée en HTTPS. Le premier déploiement de production vérifié est celui du commit `82c70e5`. L’envoi de ce commit sur GitHub a déclenché la publication.
 - Domaine : `ptitpilot.xyz` est le nom pressenti. Réservation et configuration DNS à effectuer.
 - DNS : consigner le type, le sous-domaine et la cible affichée par Vercel pour les entrées A et CNAME. Noter l’heure de modification.
 - Preuves à ajouter après vérification : la ligne `FLAG-A2-<domaine>-<commit-sur-7-caractères>`, l’adresse Vercel et la capture de l’inscription Formspree.
@@ -80,7 +81,7 @@ La page affiche une mention courte sur la finalité et la suppression. Les formu
 
 | Contrôle | Résultat à ce stade |
 |---|---|
-| Adresse publique HTTPS sans avertissement | À vérifier après déploiement. |
+| Adresse publique HTTPS sans avertissement | Vérifiée dans le navigateur. Essai sur téléphone à faire. |
 | Titre identique à la promesse | Vérifié dans le HTML et dans le navigateur. |
 | Sections de `contenu.md` | Présentes, avec une liste d’attente en complément. |
 | Appels à l’action | Même libellé et liens vers la liste d’attente. |
@@ -105,4 +106,4 @@ Les deux défauts prioritaires et les commits associés seront ajoutés après l
 
 ## Aperçu de partage
 
-[Carte P’titPilot, 1200 × 627 px](partage.png). Le titre et la description Open Graph sont dans la page. Une fois l’adresse publique connue, ajouter `og:url` et l’URL absolue de `partage.png` dans `og:image`. Vérifier ensuite la carte dans le [Post Inspector de LinkedIn](https://www.linkedin.com/post-inspector/).
+[Carte P’titPilot, 1200 × 627 px](https://ptitpilot.vercel.app/partage.png). Image publique vérifiée et référencée par son URL absolue dans `og:image`. Le titre, la description et `og:url` sont aussi renseignés. Le contrôle dans le [Post Inspector de LinkedIn](https://www.linkedin.com/post-inspector/) reste à faire.
