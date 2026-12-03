@@ -309,7 +309,7 @@ a {
 .sources {
   padding-top: 1.25rem;
   border-top: 1px solid var(--border);
-  font-size: 0.9rem;
+  font-size: 1rem;
   color: var(--muted);
 }
 
@@ -480,9 +480,10 @@ a {
 
 .waitlist-card .waitlist-note {
   margin: 1rem 0 0;
-  font-size: 0.85rem;
+  font-size: 1rem;
   font-weight: 400;
   line-height: 1.5;
+  overflow-wrap: anywhere;
   color: var(--muted);
 }
 
