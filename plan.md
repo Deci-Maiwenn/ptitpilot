@@ -47,3 +47,11 @@ Pour la démonstration locale, aucun compte ni service supplémentaire n’est n
 | 3 | Ajouter les événements de la journée et les relire par heure. | Tester une activité avec anecdote, une sieste de 13 h à 14 h 20, un repas, un goûter et une note complémentaire. Vérifier qu’une heure de réveil antérieure à l’endormissement est refusée. |
 | 4 | Conserver les saisies de démonstration et permettre la correction. | Recharger la page, retrouver les notes, modifier un horaire et vérifier que les autres fiches restent distinctes. |
 | 5 | Relier la page d’accueil à l’application et contrôler le parcours complet. | Depuis la page d’accueil, ouvrir l’application sur une largeur de 375 px, enregistrer l’accueil et deux notes, puis les retrouver pour préparer le départ. Refaire le contrôle sur l’aperçu Vercel avant toute mise en ligne publique. |
+
+## Vérification du chapitre 7
+
+FLAG-A1-4-42230d2
+
+Les étapes 1 à 4 passent dans Edge à 375 px : sélection du profil et de la date, accueil avec dernier repas, cinq catégories de transmission, contrôle des heures de sieste, modification d’une note et conservation après rechargement. Les fiches restent distinctes entre enfants et dates. Le lien dans le pied de page ouvre la démo en local. L’étape 5 reste à confirmer sur l’aperçu Vercel.
+
+[Capture de l’application à 375 px](preuves/jour-3-transmissions-375.png)
