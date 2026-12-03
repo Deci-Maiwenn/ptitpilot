@@ -52,7 +52,7 @@ Pour la démonstration locale, aucun compte ni service supplémentaire n’est n
 
 FLAG-A1-4-42230d2
 
-Les étapes 1 à 4 passent dans Edge à 375 px : sélection du profil et de la date, accueil avec dernier repas, cinq catégories de transmission, contrôle des heures de sieste, modification d’une note et conservation après rechargement. Les fiches restent distinctes entre enfants et dates. Le lien dans le pied de page ouvre la démo en local. L’étape 5 reste à confirmer sur l’aperçu Vercel.
+Les étapes 1 à 4 passaient dans Edge à 375 px à ce stade : sélection du profil et de la date, accueil avec dernier repas, cinq catégories de transmission, contrôle des heures de sieste, modification d’une note et conservation après rechargement. Les fiches restent distinctes entre enfants et dates. L’étape 5 a depuis été vérifiée sur l’aperçu Vercel (chapitre 10).
 
 [Capture de l’application à 375 px](preuves/jour-3-transmissions-375.png)
 
@@ -104,3 +104,16 @@ Le défaut qui avait échappé au premier essai était la perte de données entr
 5. Le navigateur protège le brouillon en cas de rechargement ou de départ de la page. La protection est retirée après l’enregistrement.
 
 Vérifié en local avec Edge à 375 px : contextes visibles, validations, confirmation près de la saisie, maintien de la relecture et protection d’un brouillon. Les deux scénarios de perte de données du chapitre 8 passent encore. L’annonce réelle par un lecteur d’écran reste à vérifier.
+
+## Chapitre 10 — Aperçu Vercel
+
+La branche `codex/apercu-transmissions` a déclenché un déploiement **Preview** sur Vercel. Le commit `4385950` est marqué **Ready**. [Voir la démo de test](https://ptitpilot-git-codex-apercu-transmissions-ptit-pilot.vercel.app/transmissions.html).
+
+Vérification en ligne à 375 px : ouvrir la démo depuis le pied de la page d’accueil, enregistrer l’arrivée d’Alma à 8 h 15, une anecdote à 10 h 05 et une sieste de 13 h à 14 h 20. Marquer la fiche comme relue, recharger et retrouver les saisies ainsi que le statut. Aucun débordement horizontal ni erreur console pendant ce parcours. L’adresse de production affiche encore la page d’accueil précédente.
+
+### C1 — Deux journaux à diagnostiquer
+
+| Journal | La construction a-t-elle réussi ? | Cause de l’échec | Réglage à corriger |
+|---|---|---|---|
+| A | Oui. Vite a terminé la construction. Le déploiement échoue ensuite. | Vercel cherche le résultat dans `public`, mais cette application Vite produit normalement ses fichiers dans `dist`. | Dans **Output Directory**, utiliser `dist`, ou le répertoire de sortie réellement configuré dans Vite. |
+| B | Non. La commande s’arrête avant de construire des fichiers. | Le projet ne définit pas de script `build`, alors que Vercel lance `npm run build`. | Pour un site statique comme P’titPilot, conserver le préréglage **Other** et retirer la commande de construction forcée. Si une construction est nécessaire, utiliser la commande qui existe réellement dans le projet. |
