@@ -65,3 +65,19 @@ Interdits
 - Aucun mot de passe ni clé API dans les fichiers.
 - Ne pas présenter P’tit’Pilot comme un logiciel déjà commercialisé ou utilisé par des établissements.
 - Ne pas ajouter de formulaire fonctionnel : la section d'inscription reste provisoirement limitée à la phrase « Inscription bientôt disponible ».
+## Identité
+- Univers visuel : doux, moderne et professionnel. L'identité doit inspirer confiance aux directions et aux équipes de crèche, tout en conservant une touche chaleureuse et accessible.
+- Couleurs principales :
+  - Vert sauge profond : #526D5B.
+  - Vert sauge clair : #A9B9A5.
+  - Ivoire : #F4F0E7.
+  - Beige doux : #C9B69C.
+  - Texte foncé : #303A33.
+- Ces couleurs sont définies une seule fois sous forme de variables CSS dans `:root`, puis réutilisées partout. Les nuances peuvent être utilisées pour créer une hiérarchie visuelle harmonieuse. Éviter d'introduire des couleurs criardes ou trop saturées.
+- Fond principal : ivoire ou blanc cassé. Les textes doivent rester foncés et parfaitement lisibles.
+- Police : `system-ui`, pour l'ensemble du site. Privilégier une typographie moderne, simple et confortable à lire.
+- Logo : le nom « P’titPilot », accompagné d'un petit avion en papier stylisé. Le symbole doit être minimaliste, doux et facilement reconnaissable. Il évoque l'idée de guider, d'accompagner et d'aider les professionnelles à garder le cap dans leur quotidien.
+- Le logo doit rester lisible sur fond clair et pouvoir être utilisé seul comme icône d'application.
+- Icône d'onglet : `favicon.svg`, reprenant le petit avion en papier du logo dans une version simplifiée, sur un fond vert sauge.
+- Style graphique : formes légèrement arrondies, espacements généreux et éléments discrets. L'ensemble doit évoquer un logiciel SaaS fiable et intuitif, sans perdre sa dimension humaine.
+- Éviter les codes visuels trop enfantins : pas de dessins de bébés, de jouets, de personnages cartoon ou de couleurs criardes.

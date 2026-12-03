@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>P’tit’Pilot — Le quotidien en crèche, mieux organisé.</title>
-  <meta name="description" content="P’tit’Pilot réunit les transmissions, le suivi des enfants et la recherche d’activités dans un seul outil professionnel, accessible directement depuis la section.">
+  <title>P'titPilot — Le quotidien en crèche, mieux organisé.</title>
+  <meta name="description" content="P'titPilot réunit les transmissions, le suivi des enfants et la recherche d’activités dans un seul outil professionnel, accessible directement depuis la section.">
+  <meta name="theme-color" content="#F4F0E7">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,7 +14,7 @@
   <!-- En-tête -->
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#haut-de-page">P’tit’Pilot</a>
+      <a class="brand" href="#haut-de-page">P'titPilot</a>
       <a class="btn btn--ghost" href="#liste-attente">Découvrir la solution</a>
     </div>
   </header>
@@ -22,8 +24,21 @@
     <!-- Haut de page -->
     <section class="hero">
       <div class="container hero-inner">
-        <h1>Le quotidien en crèche, mieux organisé.</h1>
-        <p class="hero-text">P’tit’Pilot réunit les transmissions, le suivi des enfants et la recherche d’activités dans un seul outil professionnel, accessible directement depuis la section.</p>
+        <h1 class="hero-title">
+          <span class="hero-logo" aria-hidden="true">
+            <svg viewBox="0 0 32 32" focusable="false">
+              <g transform="translate(-3.6 0)">
+                <!-- Aile éloignée -->
+                <path fill="var(--sage-300)" d="M30 2 9.5 9.5 18 15.5Z"/>
+                <!-- Aile proche -->
+                <path fill="var(--ivory)" d="M30 2 18 15.5 12.5 29Z"/>
+              </g>
+            </svg>
+          </span>
+          <span class="hero-name">P'titPilot</span>
+        </h1>
+        <p class="hero-tagline">Le quotidien en crèche, mieux organisé.</p>
+        <p class="hero-text">P'titPilot réunit les transmissions, le suivi des enfants et la recherche d’activités dans un seul outil professionnel, accessible directement depuis la section.</p>
         <a class="btn" href="#liste-attente">Demander une démonstration</a>
       </div>
     </section>
@@ -32,7 +47,7 @@
     <section class="section problem">
       <div class="container narrow">
         <h2>Moins de temps à chercher, plus de temps auprès des enfants.</h2>
-        <p>Aujourd’hui, les informations de la journée peuvent être dispersées entre feuilles individuelles, classeurs et supports papier. Et lorsqu’il faut proposer une activité, les professionnelles doivent souvent composer avec le temps disponible, les envies du groupe et le matériel qu’elles ont sous la main. P’tit’Pilot part de ces réalités de terrain pour simplifier leur quotidien.</p>
+        <p>Aujourd’hui, les informations de la journée peuvent être dispersées entre feuilles individuelles, classeurs et supports papier. Et lorsqu’il faut proposer une activité, les professionnelles doivent souvent composer avec le temps disponible, les envies du groupe et le matériel qu’elles ont sous la main. P'titPilot part de ces réalités de terrain pour simplifier leur quotidien.</p>
       </div>
     </section>
 
@@ -94,11 +109,11 @@
         <h2>Questions fréquentes</h2>
         <div class="faq">
           <details class="faq-item">
-            <summary>Q : À qui s’adresse P’tit’Pilot ?</summary>
+            <summary>Q : À qui s’adresse P'titPilot ?</summary>
             <p>R : Aux équipes et aux établissements d’accueil collectif du jeune enfant : crèches et micro-crèches. L’outil est pensé pour être utilisé par les professionnelles directement en section.</p>
           </details>
           <details class="faq-item">
-            <summary>Q : P’tit’Pilot remplace-t-il les échanges entre professionnelles et avec les familles ?</summary>
+            <summary>Q : P'titPilot remplace-t-il les échanges entre professionnelles et avec les familles ?</summary>
             <p>R : Non. Il a vocation à faciliter la saisie et la consultation des informations utiles, sans remplacer le dialogue, l’observation ni le jugement professionnel.</p>
           </details>
           <details class="faq-item">
@@ -121,7 +136,14 @@
     <section id="liste-attente" class="waitlist" aria-label="Inscription bientôt disponible">
       <div class="container narrow">
         <div class="waitlist-card">
-          <p>Inscription bientôt disponible</p>
+          <form action="https://formspree.io/f/moewaakw" method="POST"
+                style="display: grid; gap: 0.85rem; max-width: 24rem; margin-inline: auto; text-align: left;">
+            <label for="email" style="font-weight: 600; color: var(--text);">Votre e-mail</label>
+            <input type="email" id="email" name="email" required
+                   style="width: 100%; min-height: 52px; padding: 0.7rem 1rem; background: var(--surface); border: 1px solid var(--sage-500); border-radius: var(--radius-small); color: var(--text); font: inherit;">
+            <button type="submit" class="btn" style="width: 100%;">Prévenez-moi du lancement</button>
+          </form>
+          <p style="margin: 1rem 0 0; font-size: 0.85rem; font-weight: 400; line-height: 1.5; color: var(--muted);">Votre e-mail sert uniquement à vous prévenir du lancement de P'titPilot. Pour le faire supprimer : maiwennjousset@gmail.com</p>
         </div>
       </div>
     </section>
@@ -130,7 +152,7 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>P’tit’Pilot</p>
+      <p>P'titPilot</p>
     </div>
   </footer>
 

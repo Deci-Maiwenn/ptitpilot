@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Icône d'onglet : avion en papier simplifié sur fond vert sauge -->
+  <rect width="64" height="64" rx="14" fill="#526D5B"/>
+  <g fill="#F4F0E7" transform="translate(32 32) scale(1.6) translate(-19.75 -15.5)">
+    <path d="M30 2 9.5 9.5 18 15.5Z"/>
+    <path d="M30 2 18 15.5 12.5 29Z"/>
+  </g>
+</svg>
