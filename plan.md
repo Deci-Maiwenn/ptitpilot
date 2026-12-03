@@ -94,3 +94,13 @@ Le défaut qui avait échappé au premier essai était la perte de données entr
 - Aligner le contrôle de la durée d’une sieste et le message affiché quand les deux heures sont identiques.
 - Rappeler l’enfant et la date dans le formulaire ouvert par une action rapide.
 - Vérifier la protection du brouillon lors d’un retour à l’accueil ou d’un rechargement, puis la visibilité et l’annonce du résultat de l’enregistrement sur téléphone.
+
+## Chapitre 9 — Finitions
+
+1. Le nom de l’enfant et la date sont visibles dans chacun des deux formulaires.
+2. Les confirmations et les erreurs apparaissent près de la saisie concernée, dans une zone annoncée par les lecteurs d’écran.
+3. Un état général « À préciser » demande un détail. Une sieste demande une heure de réveil strictement postérieure à l’heure d’endormissement.
+4. Enregistrer une fiche à l’identique conserve son statut « Relue ». Une modification réelle la remet « À relire ».
+5. Le navigateur protège le brouillon en cas de rechargement ou de départ de la page. La protection est retirée après l’enregistrement.
+
+Vérifié en local avec Edge à 375 px : contextes visibles, validations, confirmation près de la saisie, maintien de la relecture et protection d’un brouillon. Les deux scénarios de perte de données du chapitre 8 passent encore. L’annonce réelle par un lecteur d’écran reste à vérifier.

@@ -46,14 +46,15 @@
           <a class="section-return" href="#section-overview">Retour à la vue de section</a>
           <h2 id="sheet-title" tabindex="-1">Fiche de la journée</h2>
           <p id="sheet-date"></p>
-          <p id="feedback" role="status" hidden></p>
+          <p id="feedback" class="save-status" role="status"></p>
         </div>
         <section class="sheet-section" aria-labelledby="arrival-title">
           <h3 id="arrival-title">Accueil du matin</h3>
           <p id="arrival-summary">Aucun accueil renseigné.</p>
           <details id="arrival-editor">
             <summary><span id="arrival-action">Renseigner l’accueil</span></summary>
-            <form id="arrival-form" autocomplete="off">
+            <form id="arrival-form" aria-labelledby="arrival-title arrival-context" autocomplete="off">
+              <p id="arrival-context" class="entry-context" data-entry-context></p>
               <div class="field-pair">
                 <label>Heure d’arrivée<input name="time" type="time" required></label>
                 <label>État général
@@ -74,18 +75,21 @@
                 <label>Quantité<input name="amount" type="text" maxlength="60" placeholder="Ex. 150 mL"></label>
               </div>
               <label>Précisions
-                <textarea name="detail" rows="2" maxlength="500"></textarea>
+                <textarea name="detail" rows="2" maxlength="500" aria-describedby="arrival-error"></textarea>
               </label>
+              <p id="arrival-error" class="form-error" role="alert"></p>
               <button class="btn" type="submit">Enregistrer l’accueil</button>
             </form>
           </details>
+          <p id="arrival-feedback" class="save-status" role="status"></p>
         </section>
 
         <section class="sheet-section" aria-labelledby="events-title">
           <h3 id="events-title">Dans la journée</h3>
           <details id="event-editor">
             <summary><span id="event-action">Ajouter une transmission</span></summary>
-            <form id="event-form" autocomplete="off">
+            <form id="event-form" aria-labelledby="events-title event-context" autocomplete="off">
+              <p id="event-context" class="entry-context" data-entry-context></p>
               <label>Type de transmission
                 <select id="event-type" name="type">
                   <option value="activity">Activité</option>
@@ -97,18 +101,19 @@
               </label>
               <div class="field-pair">
                 <label><span id="event-time-label">Heure</span><input name="time" type="time" required></label>
-                <label id="wake-field" hidden>Heure de réveil<input name="wake" type="time" disabled></label>
+                <label id="wake-field" hidden>Heure de réveil<input name="wake" type="time" aria-describedby="event-error" disabled></label>
               </div>
               <label><span id="event-note-label">Activité et anecdote</span>
-                <textarea name="note" rows="3" maxlength="500" required></textarea>
+                <textarea name="note" rows="3" maxlength="500" aria-describedby="event-error" required></textarea>
               </label>
-              <p id="event-error" class="form-error" role="alert" hidden></p>
+              <p id="event-error" class="form-error" role="alert"></p>
               <div class="form-actions">
                 <button class="btn" type="submit">Enregistrer la transmission</button>
                 <button id="cancel-edit" class="text-button" type="button" hidden>Annuler la modification</button>
               </div>
             </form>
           </details>
+          <p id="event-feedback" class="save-status" role="status"></p>
           <p id="empty-events">Les transmissions ajoutées apparaîtront ici par heure.</p>
           <ol id="event-list" class="event-list" aria-label="Transmissions de la journée"></ol>
         </section>
@@ -119,6 +124,7 @@
             <input id="reviewed" type="checkbox" disabled>
             Fiche relue
           </label>
+          <p id="review-feedback" class="save-status" role="status"></p>
         </section>
       </section>
     </div>

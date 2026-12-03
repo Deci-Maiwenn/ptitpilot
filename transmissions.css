@@ -268,7 +268,22 @@
   font-size: 1rem;
 }
 
-#feedback {
+.entry-context {
+  margin: 0;
+  color: var(--sage-800);
+  font-weight: 700;
+}
+
+.save-status:empty,
+.form-error:empty {
+  margin: 0;
+}
+
+.sheet-section form .form-error:empty {
+  position: absolute;
+}
+
+.save-status:not(:empty) {
   margin: 0.9rem 0 0;
   padding: 0.55rem 0.75rem;
   border: 1px solid var(--sage-300);
@@ -280,6 +295,10 @@
 .form-error {
   color: #842e20;
   margin: 0;
+}
+
+.transmissions [aria-invalid="true"] {
+  border-color: #842e20;
 }
 
 .event-list {

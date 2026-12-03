@@ -12,6 +12,11 @@ const eventEditor = document.querySelector("#event-editor");
 const eventType = document.querySelector("#event-type");
 const eventList = document.querySelector("#event-list");
 const feedback = document.querySelector("#feedback");
+const arrivalFeedback = document.querySelector("#arrival-feedback");
+const eventFeedback = document.querySelector("#event-feedback");
+const reviewFeedback = document.querySelector("#review-feedback");
+const feedbackRegions = [feedback, arrivalFeedback, eventFeedback, reviewFeedback];
+const arrivalError = document.querySelector("#arrival-error");
 const eventError = document.querySelector("#event-error");
 const cancelEdit = document.querySelector("#cancel-edit");
 const children = [
@@ -70,12 +75,13 @@ function currentSheet(child) {
   return readSheet(sheets, sheetKey(child));
 }
 
-function inform(message) {
-  feedback.hidden = !message;
-  feedback.textContent = message;
+function inform(message, target = feedback) {
+  for (const region of feedbackRegions) {
+    region.textContent = region === target ? message : "";
+  }
 }
 
-async function save(update) {
+async function save(update, target) {
   if (saving || !day.reportValidity()) return null;
   const key = sheetKey();
   saving = true;
@@ -97,7 +103,7 @@ async function save(update) {
     if (navigator.locks) return await navigator.locks.request(storageKey, write);
     return write();
   } catch {
-    inform("L’enregistrement a échoué. Vérifiez que le navigateur autorise le stockage local, puis réessayez.");
+    inform("L’enregistrement a échoué. Vérifiez que le navigateur autorise le stockage local, puis réessayez.", target);
     return null;
   } finally {
     saving = false;
@@ -119,11 +125,43 @@ function fillForm(form, values) {
   }
 }
 
+function sameFields(before, after) {
+  if (!before) return false;
+  const keys = new Set([...Object.keys(before), ...Object.keys(after)]);
+  return [...keys].every((key) => (before[key] ?? "") === (after[key] ?? ""));
+}
+
+function clearFieldError(form, output) {
+  form.querySelector('[aria-invalid="true"]')?.removeAttribute("aria-invalid");
+  output.textContent = "";
+}
+
+function reportFieldError(field, output, message) {
+  field.setAttribute("aria-invalid", "true");
+  output.textContent = message;
+  field.focus();
+}
+
+function protectUnsavedPage(event) {
+  event.preventDefault();
+  event.returnValue = true;
+}
+
+function updateExitGuard() {
+  if (arrivalDraft || eventDraft) {
+    window.addEventListener("beforeunload", protectUnsavedPage);
+  } else {
+    window.removeEventListener("beforeunload", protectUnsavedPage);
+  }
+}
+
 function renderArrival(arrival) {
   const summary = document.querySelector("#arrival-summary");
   document.querySelector("#arrival-action").textContent = arrival ? "Modifier l’accueil" : "Renseigner l’accueil";
   arrivalForm.reset();
+  clearFieldError(arrivalForm, arrivalError);
   arrivalDraft = false;
+  updateExitGuard();
   if (!arrival) {
     summary.textContent = "Aucun accueil renseigné.";
     return;
@@ -153,13 +191,14 @@ function updateEventFields() {
   wake.disabled = !isNap;
   wake.required = isNap;
   note.required = !isNap;
-  eventError.hidden = true;
+  clearFieldError(eventForm, eventError);
 }
 
 function resetEventEditor() {
   editingId = null;
   eventForm.reset();
   eventDraft = false;
+  updateExitGuard();
   eventEditor.open = false;
   document.querySelector("#event-action").textContent = "Ajouter une transmission";
   cancelEdit.hidden = true;
@@ -171,6 +210,7 @@ function openEvent(event) {
   editingId = event.id;
   eventForm.reset();
   eventDraft = false;
+  updateExitGuard();
   fillForm(eventForm, event);
   updateEventFields();
   document.querySelector("#event-action").textContent = "Modifier la transmission";
@@ -314,9 +354,13 @@ function renderReview(sheet) {
 function showSheet() {
   const date = new Date(`${selectedDate}T12:00:00`);
   sheetTitle.textContent = `Journée de ${selectedChild.name}`;
-  document.querySelector("#sheet-date").textContent = new Intl.DateTimeFormat("fr-FR", {
+  const dateLabel = new Intl.DateTimeFormat("fr-FR", {
     dateStyle: "long"
   }).format(date);
+  document.querySelector("#sheet-date").textContent = dateLabel;
+  for (const context of document.querySelectorAll("[data-entry-context]")) {
+    context.textContent = `${selectedChild.name} · ${dateLabel}`;
+  }
   const sheet = currentSheet();
   arrivalEditor.open = false;
   resetEventEditor();
@@ -326,57 +370,72 @@ function showSheet() {
   inform(storedDataError ? "Les anciennes saisies de démonstration sont illisibles dans ce navigateur." : "");
 }
 
-arrivalForm.addEventListener("input", () => { arrivalDraft = true; });
+arrivalForm.addEventListener("input", () => {
+  arrivalDraft = true;
+  clearFieldError(arrivalForm, arrivalError);
+  updateExitGuard();
+});
 arrivalForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const arrival = formValues(arrivalForm);
-  const sheet = await save((previous) => ({ ...previous, arrival, reviewed: false }));
+  if (arrival.wellbeing === "À préciser" && !arrival.detail) {
+    reportFieldError(arrivalForm.elements.namedItem("detail"), arrivalError, "Précisez l’information à transmettre sur l’état général.");
+    return;
+  }
+  let changed = false;
+  const sheet = await save((previous) => {
+    changed = !sameFields(previous.arrival, arrival);
+    return changed ? { ...previous, arrival, reviewed: false } : previous;
+  }, arrivalFeedback);
   if (!sheet) return;
   renderArrival(arrival);
   if (!eventDraft) renderEvents(sheet.events);
   renderReview(sheet);
   arrivalEditor.open = false;
   arrivalEditor.querySelector("summary").focus();
-  inform("Accueil enregistré.");
+  inform(changed ? "Accueil enregistré." : "Accueil inchangé.", arrivalFeedback);
 });
 
 eventForm.addEventListener("input", () => {
   eventDraft = true;
-  eventError.hidden = true;
+  clearFieldError(eventForm, eventError);
+  updateExitGuard();
 });
 eventType.addEventListener("change", updateEventFields);
 eventForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const entry = formValues(eventForm);
-  if (entry.type === "nap" && entry.wake < entry.time) {
-    eventError.textContent = "L’heure de réveil doit être après l’heure d’endormissement.";
-    eventError.hidden = false;
-    eventForm.elements.namedItem("wake").focus();
+  if (entry.type === "nap" && entry.wake <= entry.time) {
+    reportFieldError(eventForm.elements.namedItem("wake"), eventError, "L’heure de réveil doit être après l’heure d’endormissement.");
     return;
   }
   if (entry.type !== "nap" && !entry.note) {
-    eventError.textContent = "Saisissez une information à transmettre.";
-    eventError.hidden = false;
-    eventForm.elements.namedItem("note").focus();
+    reportFieldError(eventForm.elements.namedItem("note"), eventError, "Saisissez une information à transmettre.");
     return;
   }
   const editedId = editingId;
-  const message = editedId ? "Transmission modifiée." : "Transmission enregistrée.";
   entry.id = editedId ?? crypto.randomUUID();
-  const updatedSheet = await save((sheet) => ({
-    ...sheet,
-    events: editedId
-      ? sheet.events.map((record) => record.id === editedId ? entry : record)
-      : [...sheet.events, entry],
-    reviewed: false
-  }));
+  let changed = true;
+  const updatedSheet = await save((sheet) => {
+    const previous = sheet.events.find((record) => record.id === editedId);
+    changed = !sameFields(previous, entry);
+    if (!changed) return sheet;
+    return {
+      ...sheet,
+      events: editedId
+        ? sheet.events.map((record) => record.id === editedId ? entry : record)
+        : [...sheet.events, entry],
+      reviewed: false
+    };
+  }, eventFeedback);
   if (!updatedSheet) return;
   resetEventEditor();
   renderEvents(updatedSheet.events);
   if (!arrivalDraft) renderArrival(updatedSheet.arrival);
   renderReview(updatedSheet);
   eventEditor.querySelector("summary").focus();
-  inform(message);
+  const message = editedId ? "Transmission modifiée." : "Transmission enregistrée.";
+  inform(changed ? message : "Transmission inchangée.", eventFeedback);
 });
 
 cancelEdit.addEventListener("click", () => {
@@ -388,7 +447,7 @@ reviewed.addEventListener("change", async () => {
   const sheet = currentSheet();
   if (arrivalDraft || eventDraft) {
     reviewed.checked = Boolean(sheet.reviewed);
-    inform("Enregistrez les modifications en cours avant de confirmer la relecture.");
+    inform("Enregistrez les modifications en cours avant de confirmer la relecture.", reviewFeedback);
     return;
   }
   const wantsReview = reviewed.checked;
@@ -400,17 +459,17 @@ reviewed.addEventListener("change", async () => {
       return null;
     }
     return { ...latest, reviewed: wantsReview };
-  });
+  }, reviewFeedback);
   if (!updatedSheet) {
     if (changedInAnotherTab) {
       showSheet();
-      inform("Cette fiche a changé dans un autre onglet. Relisez la version à jour.");
+      inform("Cette fiche a changé dans un autre onglet. Relisez la version à jour.", reviewFeedback);
     }
     reviewed.checked = Boolean(currentSheet().reviewed);
     return;
   }
   renderReview(updatedSheet);
-  inform(updatedSheet.reviewed ? "Fiche marquée comme relue." : "Fiche à relire.");
+  inform(updatedSheet.reviewed ? "Fiche marquée comme relue." : "Fiche à relire.", reviewFeedback);
 });
 day.addEventListener("change", () => {
   if (!day.validity.valid || !canDiscardDraft()) {
