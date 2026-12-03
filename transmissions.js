@@ -167,7 +167,7 @@ function resetEventEditor() {
 }
 
 function openEvent(event) {
-  if (eventDraft && !canDiscardDraft()) return;
+  if (saving || (eventDraft && !canDiscardDraft())) return;
   editingId = event.id;
   eventForm.reset();
   eventDraft = false;
@@ -224,10 +224,14 @@ function canDiscardDraft() {
 }
 
 function openSheet(child, target) {
+  if (saving) return;
   if (child !== selectedChild) {
     if (!canDiscardDraft()) return;
     selectedChild = child;
     showSheet();
+  } else if (target === eventEditor && editingId) {
+    if (eventDraft && !canDiscardDraft()) return;
+    resetEventEditor();
   }
   if (target) {
     target.open = true;
@@ -376,6 +380,7 @@ eventForm.addEventListener("submit", async (event) => {
 });
 
 cancelEdit.addEventListener("click", () => {
+  if (saving) return;
   resetEventEditor();
   eventEditor.querySelector("summary").focus();
 });
