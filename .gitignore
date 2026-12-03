@@ -1,3 +1,14 @@
 .env
 .DS_Store
 node_modules/
+# Outils et agents IA
+.agents/
+.codex/
+.impeccable/
+.opencode/
+skills-lock.json
+
+# Sécurité
+.env
+.env.*
+node_modules/
