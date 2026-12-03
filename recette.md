@@ -65,9 +65,10 @@ La page affiche une mention courte sur la finalité et la suppression. Les formu
 - [x] Les boutons de navigation ciblent la liste d’attente. Le bouton principal a été testé dans le navigateur.
 - [x] Aucun avis client ni logo de client fictif. Le prix de 45 € HT par mois et par établissement est présenté comme une hypothèse.
 - [x] `.env` et `.env.*` sont exclus par `.gitignore`.
-- [ ] Vérifier la réception d’un envoi dans le tableau de bord Formspree et par e-mail.
+- [x] Tester l’inscription depuis le site public. La confirmation Formspree s’est affichée et la notification par e-mail a été reçue, d’après le test effectué par la porteuse du projet.
+- [ ] Vérifier la ligne dans le tableau de bord Formspree et joindre une capture avec l’adresse masquée.
 - [x] Vérifier la page et l’image de partage sur le site public.
-- [ ] Terminer le contrôle de la console sur le site public.
+- [x] Ouvrir la page publique et utiliser le bouton d’inscription. Le champ e-mail est visible et la console ne signale ni erreur ni avertissement pendant ce contrôle.
 
 ## A2 — Mise en ligne et domaine
 
@@ -85,7 +86,7 @@ La page affiche une mention courte sur la finalité et la suppression. Les formu
 | Titre identique à la promesse | Vérifié dans le HTML et dans le navigateur. |
 | Sections de `contenu.md` | Présentes, avec une liste d’attente en complément. |
 | Appels à l’action | Même libellé et liens vers la liste d’attente. |
-| Inscription enregistrée dans Formspree | Réception à confirmer. |
+| Inscription enregistrée dans Formspree | Confirmation affichée et notification reçue. Capture du tableau de bord à joindre. |
 | Mention sur l’e-mail | Présente sous le formulaire. |
 | Prix | 45 € HT par mois et par établissement. Hypothèse lisible en mode mobile. |
 | Preuves | Expérience en crèche et sources publiques. Aucun avis client ajouté. |
