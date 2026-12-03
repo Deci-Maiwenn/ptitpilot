@@ -17,9 +17,9 @@ Elles ont peu de temps à consacrer à l'informatique. L'interface doit donc êt
 Les directions doivent également comprendre rapidement l'intérêt du logiciel pour leur établissement et leurs équipes.
 
 ## Objectif
-Une seule action : cliquer sur « Être informé du lancement ».
+Une seule action : cliquer sur « Prévenez-moi du lancement ».
 
-Tous les boutons de la page mènent à la section d'id "liste-attente", placée en bas de page. Pour l'instant, cette section contient seulement la phrase « Inscription bientôt disponible ».
+Les boutons de navigation mènent à la section `#liste-attente`. Elle contient un formulaire Formspree avec un champ e-mail et une mention sur son usage.
 
 ## Contenu
 Utilise le texte de contenu.md, à la lettre, dans l'ordre des sections.
@@ -64,7 +64,7 @@ Interdits
 - Aucun « Lorem ipsum ».
 - Aucun mot de passe ni clé API dans les fichiers.
 - Ne pas présenter P’tit’Pilot comme un logiciel déjà commercialisé ou utilisé par des établissements.
-- Ne pas ajouter de formulaire fonctionnel : la section d'inscription reste provisoirement limitée à la phrase « Inscription bientôt disponible ».
+- Le formulaire demande uniquement l’adresse e-mail.
 ## Identité
 - Univers visuel : doux, moderne et professionnel. L'identité doit inspirer confiance aux directions et aux équipes de crèche, tout en conservant une touche chaleureuse et accessible.
 - Couleurs principales :

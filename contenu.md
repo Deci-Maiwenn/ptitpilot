@@ -2,14 +2,14 @@
 
 ## En-tête
 **Nom :** P’tit’Pilot  
-**Bouton :** Découvrir la solution
+**Bouton :** Prévenez-moi du lancement
 
 ## Haut de page
 **Titre :** Le quotidien en crèche, mieux organisé.
 
 **Sous-titre :** P’tit’Pilot réunit les transmissions, le suivi des enfants et la recherche d’activités dans un seul outil professionnel, accessible directement depuis la section.
 
-**Bouton :** Demander une démonstration
+**Bouton :** Prévenez-moi du lancement
 
 ## Le problème
 **Titre de section :** Moins de temps à chercher, plus de temps auprès des enfants.
@@ -40,7 +40,7 @@ Sources :
 
 **Ce qu'il comprend :** Accès à l’outil de transmissions et de suivi quotidien, enregistrement des arrivées et départs, bibliothèque et recherche d’activités pédagogiques. Le périmètre exact de l’offre et les conditions d’utilisation restent à définir.
 
-**Bouton :** Être informé du lancement
+**Bouton :** Prévenez-moi du lancement
 
 ## Questions fréquentes
 
@@ -56,4 +56,4 @@ R : La recherche s’appuie sur plusieurs critères : âge, envies et état des 
 ## Dernier appel
 **Phrase :** Et si les transmissions et la préparation des activités tenaient enfin dans un seul outil pensé pour la vie en section ?
 
-**Bouton :** Demander une démonstration
+**Bouton :** Prévenez-moi du lancement
