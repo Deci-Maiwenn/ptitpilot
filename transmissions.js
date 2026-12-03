@@ -34,14 +34,19 @@ let selectedChild = children[0];
 let selectedDate;
 let arrivalDraft = false;
 let eventDraft = false;
+let saving = false;
 
-try {
-  sheets = JSON.parse(localStorage.getItem(storageKey)) ?? {};
-  if (typeof sheets !== "object" || Array.isArray(sheets)) {
+function readStorage() {
+  const saved = JSON.parse(localStorage.getItem(storageKey)) ?? {};
+  if (typeof saved !== "object" || Array.isArray(saved)) {
     throw new Error("Format de stockage inattendu");
   }
+  return saved;
+}
+
+try {
+  sheets = readStorage();
 } catch {
-  sheets = {};
   storedDataError = true;
 }
 
@@ -57,8 +62,12 @@ function sheetKey(child = selectedChild) {
   return `${child.id}/${selectedDate}`;
 }
 
+function readSheet(saved, key) {
+  return saved[key] ?? { arrival: null, events: [], reviewed: false };
+}
+
 function currentSheet(child) {
-  return sheets[sheetKey(child)] ?? { arrival: null, events: [], reviewed: false };
+  return readSheet(sheets, sheetKey(child));
 }
 
 function inform(message) {
@@ -66,20 +75,32 @@ function inform(message) {
   feedback.textContent = message;
 }
 
-function save(sheet) {
-  if (!day.reportValidity()) return false;
-  if (storedDataError) {
-    inform("Le navigateur n’a pas pu lire les saisies existantes. Ouvrez la démo dans un autre profil de navigateur pour enregistrer de nouveaux exemples.");
-    return false;
+async function save(update) {
+  if (saving || !day.reportValidity()) return null;
+  const key = sheetKey();
+  saving = true;
+
+  // Keep the storage read and write together when two tabs are open.
+  function write() {
+    const saved = readStorage();
+    sheets = saved;
+    const updatedSheet = update(readSheet(saved, key));
+    if (!updatedSheet) return null;
+    saved[key] = updatedSheet;
+    localStorage.setItem(storageKey, JSON.stringify(saved));
+    sheets = saved;
+    storedDataError = false;
+    return updatedSheet;
   }
-  const updated = { ...sheets, [sheetKey()]: sheet };
+
   try {
-    localStorage.setItem(storageKey, JSON.stringify(updated));
-    sheets = updated;
-    return true;
+    if (navigator.locks) return await navigator.locks.request(storageKey, write);
+    return write();
   } catch {
     inform("L’enregistrement a échoué. Vérifiez que le navigateur autorise le stockage local, puis réessayez.");
-    return false;
+    return null;
+  } finally {
+    saving = false;
   }
 }
 
@@ -199,7 +220,7 @@ function hasEntries(sheet) {
 }
 
 function canDiscardDraft() {
-  return !(arrivalDraft || eventDraft) || window.confirm("Quitter cette saisie sans l’enregistrer ?");
+  return !saving && (!(arrivalDraft || eventDraft) || window.confirm("Quitter cette saisie sans l’enregistrer ?"));
 }
 
 function openSheet(child, target) {
@@ -302,12 +323,13 @@ function showSheet() {
 }
 
 arrivalForm.addEventListener("input", () => { arrivalDraft = true; });
-arrivalForm.addEventListener("submit", (event) => {
+arrivalForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const arrival = formValues(arrivalForm);
-  const sheet = { ...currentSheet(), arrival, reviewed: false };
-  if (!save(sheet)) return;
+  const sheet = await save((previous) => ({ ...previous, arrival, reviewed: false }));
+  if (!sheet) return;
   renderArrival(arrival);
+  if (!eventDraft) renderEvents(sheet.events);
   renderReview(sheet);
   arrivalEditor.open = false;
   arrivalEditor.querySelector("summary").focus();
@@ -319,7 +341,7 @@ eventForm.addEventListener("input", () => {
   eventError.hidden = true;
 });
 eventType.addEventListener("change", updateEventFields);
-eventForm.addEventListener("submit", (event) => {
+eventForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const entry = formValues(eventForm);
   if (entry.type === "nap" && entry.wake < entry.time) {
@@ -334,16 +356,20 @@ eventForm.addEventListener("submit", (event) => {
     eventForm.elements.namedItem("note").focus();
     return;
   }
-  const sheet = currentSheet();
-  const message = editingId ? "Transmission modifiée." : "Transmission enregistrée.";
-  entry.id = editingId ?? crypto.randomUUID();
-  const events = editingId
-    ? sheet.events.map((record) => record.id === editingId ? entry : record)
-    : [...sheet.events, entry];
-  const updatedSheet = { ...sheet, events, reviewed: false };
-  if (!save(updatedSheet)) return;
+  const editedId = editingId;
+  const message = editedId ? "Transmission modifiée." : "Transmission enregistrée.";
+  entry.id = editedId ?? crypto.randomUUID();
+  const updatedSheet = await save((sheet) => ({
+    ...sheet,
+    events: editedId
+      ? sheet.events.map((record) => record.id === editedId ? entry : record)
+      : [...sheet.events, entry],
+    reviewed: false
+  }));
+  if (!updatedSheet) return;
   resetEventEditor();
-  renderEvents(events);
+  renderEvents(updatedSheet.events);
+  if (!arrivalDraft) renderArrival(updatedSheet.arrival);
   renderReview(updatedSheet);
   eventEditor.querySelector("summary").focus();
   inform(message);
@@ -353,16 +379,29 @@ cancelEdit.addEventListener("click", () => {
   resetEventEditor();
   eventEditor.querySelector("summary").focus();
 });
-reviewed.addEventListener("change", () => {
+reviewed.addEventListener("change", async () => {
   const sheet = currentSheet();
   if (arrivalDraft || eventDraft) {
     reviewed.checked = Boolean(sheet.reviewed);
     inform("Enregistrez les modifications en cours avant de confirmer la relecture.");
     return;
   }
-  const updatedSheet = { ...sheet, reviewed: reviewed.checked };
-  if (!save(updatedSheet)) {
-    reviewed.checked = Boolean(sheet.reviewed);
+  const wantsReview = reviewed.checked;
+  let changedInAnotherTab = false;
+  const updatedSheet = await save((latest) => {
+    if (wantsReview && (JSON.stringify(latest.arrival) !== JSON.stringify(sheet.arrival)
+      || JSON.stringify(latest.events) !== JSON.stringify(sheet.events))) {
+      changedInAnotherTab = true;
+      return null;
+    }
+    return { ...latest, reviewed: wantsReview };
+  });
+  if (!updatedSheet) {
+    if (changedInAnotherTab) {
+      showSheet();
+      inform("Cette fiche a changé dans un autre onglet. Relisez la version à jour.");
+    }
+    reviewed.checked = Boolean(currentSheet().reviewed);
     return;
   }
   renderReview(updatedSheet);
