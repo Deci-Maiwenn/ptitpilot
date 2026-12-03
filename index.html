@@ -136,14 +136,12 @@
     <section id="liste-attente" class="waitlist" aria-label="Inscription bientôt disponible">
       <div class="container narrow">
         <div class="waitlist-card">
-          <form action="https://formspree.io/f/moewaakw" method="POST"
-                style="display: grid; gap: 0.85rem; max-width: 24rem; margin-inline: auto; text-align: left;">
-            <label for="email" style="font-weight: 600; color: var(--text);">Votre e-mail</label>
-            <input type="email" id="email" name="email" required
-                   style="width: 100%; min-height: 52px; padding: 0.7rem 1rem; background: var(--surface); border: 1px solid var(--sage-500); border-radius: var(--radius-small); color: var(--text); font: inherit;">
-            <button type="submit" class="btn" style="width: 100%;">Prévenez-moi du lancement</button>
+          <form class="waitlist-form" action="https://formspree.io/f/moewaakw" method="POST">
+            <label for="email">Votre e-mail</label>
+            <input type="email" id="email" name="email" required>
+            <button type="submit" class="btn">Prévenez-moi du lancement</button>
           </form>
-          <p style="margin: 1rem 0 0; font-size: 0.85rem; font-weight: 400; line-height: 1.5; color: var(--muted);">Votre e-mail sert uniquement à vous prévenir du lancement de P'titPilot. Pour le faire supprimer : maiwennjousset@gmail.com</p>
+          <p class="waitlist-note">Votre e-mail sert uniquement à vous prévenir du lancement de P'titPilot. Pour le faire supprimer : <a href="mailto:maiwennjousset@gmail.com">maiwennjousset@gmail.com</a></p>
         </div>
       </div>
     </section>

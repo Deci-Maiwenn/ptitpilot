@@ -170,8 +170,8 @@ a {
   transform: translateY(1px);
 }
 
-.btn:focus-visible {
-  outline: 3px solid var(--sage-500);
+:is(a, button, summary, input):focus-visible {
+  outline: 3px solid var(--sage-800);
   outline-offset: 3px;
 }
 
@@ -424,6 +424,10 @@ a {
   background: var(--surface);
 }
 
+.final-call :is(a, button):focus-visible {
+  outline-color: var(--ivory);
+}
+
 /* --- Liste d'attente ------------------------------------------------------ */
 
 .waitlist {
@@ -444,6 +448,42 @@ a {
   font-size: 1.125rem;
   font-weight: 600;
   color: var(--sage-900);
+}
+
+.waitlist-form {
+  display: grid;
+  gap: 0.85rem;
+  max-width: 24rem;
+  margin-inline: auto;
+  text-align: left;
+}
+
+.waitlist-form label {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.waitlist-form input {
+  width: 100%;
+  min-height: 52px;
+  padding: 0.7rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--sage-500);
+  border-radius: var(--radius-small);
+  color: var(--text);
+  font: inherit;
+}
+
+.waitlist-form .btn {
+  width: 100%;
+}
+
+.waitlist-card .waitlist-note {
+  margin: 1rem 0 0;
+  font-size: 0.85rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--muted);
 }
 
 #liste-attente:target .waitlist-card {
@@ -497,6 +537,17 @@ a {
 
   .final-call {
     padding-block: 6rem;
+  }
+
+  /* Confort de lecture : environ 70 caractères par ligne */
+  .problem p,
+  .step p,
+  .proof-list li,
+  .sources,
+  .sources-list,
+  .price-card p,
+  .faq-item p {
+    max-width: 70ch;
   }
 }
 
