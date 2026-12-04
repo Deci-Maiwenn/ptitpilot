@@ -110,6 +110,11 @@ a {
   padding-block: 3.5rem;
 }
 
+.guide > section,
+.guide > aside {
+  margin-block-start: 2rem;
+}
+
 /* --- En-tête -------------------------------------------------------------- */
 
 .site-header {
