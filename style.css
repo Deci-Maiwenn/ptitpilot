@@ -351,6 +351,10 @@ a {
   margin-top: 1.5rem;
 }
 
+#stripe-test-note {
+  margin-top: 0.75rem;
+}
+
 /* --- Questions fréquentes ------------------------------------------------- */
 
 .faq {
