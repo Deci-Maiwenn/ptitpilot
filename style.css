@@ -574,6 +574,58 @@ a {
   color: var(--muted);
 }
 
+.footer-layout {
+  display: grid;
+  align-items: start;
+  gap: 1.1rem 2rem;
+  padding-block: 0.5rem;
+}
+
+.site-footer .footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--sage-900);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.footer-navigation {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 2rem;
+  min-width: 0;
+}
+
+.footer-navigation h2 {
+  margin: 0 0 0.35rem;
+  color: var(--sage-900);
+  font-size: 1rem;
+}
+
+.footer-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-block: 0.25rem;
+  color: var(--sage-800);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  text-underline-offset: 0.18em;
+}
+
+@media (min-width: 720px) {
+  .footer-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}
+
 /* --- Téléphones : boutons pleine largeur --------------------------------- */
 
 @media (max-width: 559px) {
