@@ -577,6 +577,7 @@ function showSection(id) {
   sectionId = section.id;
   sectionSelect.value = sectionId;
   sectionTitle.textContent = section.name;
+  document.querySelector("#open-activities").href = `activites.html?section=${encodeURIComponent(sectionId)}`;
   children = roster.children.filter((child) => child.sectionId === sectionId && !child.archived);
   selectedChild = children[0];
   childSearch.value = "";

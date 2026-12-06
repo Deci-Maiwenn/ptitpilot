@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f4f0e7">
+  <title>Activités — P’titPilot</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="transmissions.css">
+  <link rel="stylesheet" href="activites.css">
+  <script src="effectifs.js" defer></script>
+  <script src="activites.js" defer></script>
+</head>
+<body class="transmissions">
+  <header class="app-header">
+    <div class="container app-header-inner">
+      <a class="brand app-brand" href="index.html">
+        <img src="favicon.svg" width="32" height="32" alt="">
+        P’titPilot
+      </a>
+      <nav class="app-nav" aria-label="Dans l’application">
+        <a href="transmissions.html" id="activity-transmissions">Transmissions</a>
+        <a href="activites.html" aria-current="page">Activités</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container workspace">
+    <div class="workspace-heading">
+      <div>
+        <h1>Activités</h1>
+        <p class="demo-note">Choisis une idée à proposer avec le groupe et le matériel du moment.</p>
+      </div>
+    </div>
+    <noscript><p>Activez JavaScript pour consulter les activités.</p></noscript>
+    <div class="activity-layout" id="activity-library" hidden>
+      <section class="section-overview activity-filters" aria-labelledby="filters-heading">
+        <h2 id="filters-heading">Trouver une activité</h2>
+        <label class="activity-section-field" for="activity-section">Section
+          <select id="activity-section"></select>
+        </label>
+        <form id="activity-filters" aria-labelledby="filters-heading">
+          <div class="activity-filter-fields">
+            <label for="activity-age">Âge du groupe
+              <select id="activity-age" name="age">
+                <option value="">Tous les âges</option>
+                <option value="0">Moins de 12 mois</option>
+                <option value="12">12 à 23 mois</option>
+                <option value="24">2 ans</option>
+                <option value="36">3 ans</option>
+              </select>
+            </label>
+            <label for="activity-time">Temps disponible
+              <select id="activity-time" name="time">
+                <option value="">Toute durée</option>
+                <option value="5">5 min maximum</option>
+                <option value="10">10 min maximum</option>
+                <option value="15">15 min maximum</option>
+                <option value="20">20 min maximum</option>
+              </select>
+            </label>
+            <label for="activity-mood">Envie du groupe
+              <select id="activity-mood" name="mood">
+                <option value="">Toutes les envies</option>
+                <option value="calme">Retour au calme</option>
+                <option value="bouger">Bouger</option>
+                <option value="explorer">Explorer et créer</option>
+              </select>
+            </label>
+            <label for="activity-group">Organisation
+              <select id="activity-group" name="group">
+                <option value="">Toutes les organisations</option>
+                <option value="petit">En petit groupe</option>
+                <option value="libre">En jeu libre</option>
+              </select>
+            </label>
+          </div>
+          <fieldset class="activity-materials" id="material-filter">
+            <legend>Matériel de la section</legend>
+            <label class="activity-check">
+              <input id="limit-materials" name="limitMaterials" type="checkbox">
+              Utiliser le matériel enregistré
+            </label>
+            <div id="reserve-option" hidden>
+              <label class="activity-check">
+                <input id="include-reserve" name="includeReserve" type="checkbox">
+                Inclure la réserve commune
+              </label>
+              <p class="demo-note" id="material-count"></p>
+            </div>
+          </fieldset>
+          <button class="text-button" type="reset">Effacer les filtres</button>
+        </form>
+        <details class="activity-inventory" id="activity-inventory">
+          <summary>Gérer le matériel</summary>
+          <label for="material-location">Emplacement
+            <select id="material-location">
+              <option value="section">Section sélectionnée</option>
+              <option value="reserve">Réserve commune</option>
+            </select>
+          </label>
+          <section class="activity-available-materials" aria-labelledby="available-materials-heading">
+            <h3 id="available-materials-heading">Matériel disponible</h3>
+            <p class="demo-note" id="available-materials-empty">Aucun matériel ajouté à cet emplacement.</p>
+            <ul id="available-materials" class="activity-material-list"></ul>
+          </section>
+          <fieldset id="material-choices">
+            <legend>Ajouter depuis la liste</legend>
+            <p class="demo-note" id="material-choices-empty" hidden>Toutes les suggestions ont été ajoutées.</p>
+          </fieldset>
+          <form id="add-material" class="activity-add-material" autocomplete="off">
+            <label for="material-name">Autre matériel disponible
+              <input id="material-name" name="name" type="text" maxlength="60" required>
+            </label>
+            <button type="submit" class="btn">Ajouter ce matériel</button>
+          </form>
+          <p class="demo-note" id="inventory-status" role="status"></p>
+        </details>
+        <p class="demo-note" id="inventory-unavailable" role="status"></p>
+      </section>
+
+      <section class="activity-results" aria-labelledby="ideas-heading">
+        <div class="activity-results-heading">
+          <h2 id="ideas-heading">Idées d’activités</h2>
+          <p id="activity-count" role="status"></p>
+        </div>
+        <details id="activity-editor" class="activity-editor">
+          <summary>Ajouter une fiche d’activité</summary>
+          <form id="add-activity" class="activity-form" autocomplete="off">
+            <label for="new-activity-title">Nom de l’activité
+              <input id="new-activity-title" name="title" maxlength="100" required>
+            </label>
+            <div class="activity-form-fields">
+              <label for="new-activity-min-age">Tranche d’âge
+                <select id="new-activity-min-age" name="minAge" required>
+                  <option value="">Choisir un âge</option>
+                </select>
+              </label>
+              <label for="new-activity-max-age">Jusqu’à (facultatif)
+                <select id="new-activity-max-age" name="maxAge">
+                  <option value="">Même tranche</option>
+                </select>
+              </label>
+              <label for="new-activity-duration">Durée en minutes
+                <input id="new-activity-duration" name="minutes" type="number" min="1" max="180" required>
+              </label>
+              <label for="new-activity-group">Organisation
+                <select id="new-activity-group" name="group" required>
+                  <option value="">Choisir une organisation</option>
+                </select>
+              </label>
+              <label for="new-activity-mood">Envie du groupe
+                <select id="new-activity-mood" name="mood" required>
+                  <option value="">Choisir une envie</option>
+                </select>
+              </label>
+            </div>
+            <details class="activity-requirements">
+              <summary>Matériel nécessaire (facultatif)</summary>
+              <div id="activity-requirements"></div>
+            </details>
+            <label for="new-activity-steps">Déroulé
+              <textarea id="new-activity-steps" name="steps" rows="4" maxlength="2000" aria-describedby="activity-steps-help" required></textarea>
+            </label>
+            <p class="demo-note" id="activity-steps-help">Écris une étape par ligne.</p>
+            <p class="form-error" id="activity-editor-error" role="alert"></p>
+            <button type="submit" class="btn">Enregistrer la fiche</button>
+          </form>
+        </details>
+        <p id="activity-editor-status" class="save-status" role="status"></p>
+        <p class="activity-empty" id="activity-empty" hidden>Essaie d’élargir la durée ou de retirer un filtre pour voir d’autres idées.</p>
+        <ul class="activity-list" id="activity-list"></ul>
+        <p class="demo-note activity-image-credit">Illustrations générées par IA pour P’titPilot.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
