@@ -393,12 +393,17 @@ a {
   font-size: clamp(1.35rem, 4vw, 1.75rem);
 }
 
-.price-main {
-  font-size: 1.0625rem;
-}
-
 .price-card .btn {
   margin-top: 1.5rem;
+}
+
+.price-card .btn--ghost {
+  background: var(--ivory);
+  border-color: var(--sage-800);
+}
+
+.price-card .btn--ghost:hover {
+  background: var(--surface);
 }
 
 #stripe-test-note {
