@@ -305,7 +305,12 @@ a {
 
 /* --- Le problème ---------------------------------------------------------- */
 
+.problem {
+  text-align: center;
+}
+
 .problem p {
+  margin-inline: auto;
   color: var(--muted);
 }
 
