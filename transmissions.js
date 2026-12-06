@@ -2,7 +2,12 @@
 
 const storageKey = "ptitpilot-demo-transmissions-v1";
 const day = document.querySelector("#day");
+const sectionSelect = document.querySelector("#active-section");
+const sectionTitle = document.querySelector("#section-title");
+const daySheet = document.querySelector(".day-sheet");
 const sectionList = document.querySelector("#section-list");
+const childSearch = document.querySelector("#child-search");
+const searchEmpty = document.querySelector("#search-empty");
 const sheetTitle = document.querySelector("#sheet-title");
 const reviewed = document.querySelector("#reviewed");
 const arrivalForm = document.querySelector("#arrival-form");
@@ -19,11 +24,6 @@ const feedbackRegions = [feedback, arrivalFeedback, eventFeedback, reviewFeedbac
 const arrivalError = document.querySelector("#arrival-error");
 const eventError = document.querySelector("#event-error");
 const cancelEdit = document.querySelector("#cancel-edit");
-const children = [
-  { id: "alma", name: "Alma", age: "10 mois" },
-  { id: "noe", name: "Noé", age: "2 ans" },
-  { id: "lina", name: "Lina", age: "3 ans" }
-];
 const category = {
   activity: { title: "Activité", note: "Activité et anecdote" },
   nap: { title: "Sieste", note: "Observation facultative" },
@@ -35,7 +35,10 @@ const category = {
 let sheets = {};
 let editingId = null;
 let storedDataError = false;
-let selectedChild = children[0];
+let sectionId;
+let roster;
+let children = [];
+let selectedChild;
 let selectedDate;
 let arrivalDraft = false;
 let eventDraft = false;
@@ -53,14 +56,6 @@ try {
   sheets = readStorage();
 } catch {
   storedDataError = true;
-}
-
-function localDate(date) {
-  return [
-    date.getFullYear(),
-    String(date.getMonth() + 1).padStart(2, "0"),
-    String(date.getDate()).padStart(2, "0")
-  ].join("-");
 }
 
 function sheetKey(child = selectedChild) {
@@ -283,23 +278,38 @@ function openSheet(child, target) {
 
 function renderOverview() {
   const rows = [];
+  const search = childSearch.value.trim().normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
   let reviewCount = 0;
   for (const child of children) {
     const sheet = currentSheet(child);
     if (sheet.reviewed) reviewCount += 1;
+    const searchableName = child.name.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+    if (!searchableName.includes(search)) continue;
     const row = document.createElement("li");
     row.className = "child-row";
     row.classList.toggle("is-selected", child === selectedChild);
 
     const header = document.createElement("div");
     header.className = "child-row-header";
+    const initial = document.createElement("span");
+    initial.className = "child-initial";
+    initial.setAttribute("aria-hidden", "true");
+    initial.textContent = child.name.slice(0, 1);
     const heading = document.createElement("h3");
-    heading.textContent = `${child.name} · ${child.age}`;
+    heading.textContent = child.name;
+    const ageLabel = childAge(child.birthDate, selectedDate);
+    if (ageLabel) {
+      const age = document.createElement("span");
+      age.className = "child-age";
+      age.textContent = ageLabel;
+      heading.append(" ", age);
+    }
     const status = document.createElement("span");
     status.className = "child-status";
     status.classList.toggle("has-review", Boolean(sheet.reviewed));
+    status.classList.toggle("needs-review", !sheet.reviewed && hasEntries(sheet));
     status.textContent = sheet.reviewed ? "Relue" : hasEntries(sheet) ? "À relire" : "Aucune saisie";
-    header.append(heading, status);
+    header.append(initial, heading, status);
 
     const summary = document.createElement("dl");
     summary.className = "child-summary";
@@ -317,7 +327,9 @@ function renderOverview() {
       term.textContent = label;
       const description = document.createElement("dd");
       description.textContent = value || "—";
-      if (!value || value === "—") description.setAttribute("aria-label", "Aucune saisie");
+      const hasValue = Boolean(value) && value !== "—";
+      field.classList.toggle("has-value", hasValue);
+      if (!hasValue) description.setAttribute("aria-label", "Aucune saisie");
       field.append(term, description);
       summary.append(field);
     }
@@ -334,6 +346,7 @@ function renderOverview() {
       button.className = "text-button";
       button.textContent = label;
       button.setAttribute("aria-label", `${label} pour ${child.name}`);
+      if (!target && child === selectedChild) button.setAttribute("aria-current", "true");
       button.addEventListener("click", () => openSheet(child, target));
       actions.append(button);
     }
@@ -343,6 +356,10 @@ function renderOverview() {
   document.querySelector("#review-count").textContent =
     `${reviewCount} fiche${reviewCount > 1 ? "s" : ""} relue${reviewCount > 1 ? "s" : ""} sur ${children.length}`;
   sectionList.replaceChildren(...rows);
+  if (rows.length) searchEmpty.textContent = "";
+  else searchEmpty.textContent = children.length
+    ? "Aucun enfant ne correspond à ce prénom."
+    : "Aucun enfant inscrit dans cette section.";
 }
 
 function renderReview(sheet) {
@@ -352,6 +369,13 @@ function renderReview(sheet) {
 }
 
 function showSheet() {
+  daySheet.hidden = !selectedChild;
+  if (!selectedChild) {
+    arrivalDraft = false;
+    resetEventEditor();
+    renderOverview();
+    return;
+  }
   const date = new Date(`${selectedDate}T12:00:00`);
   sheetTitle.textContent = `Journée de ${selectedChild.name}`;
   const dateLabel = new Intl.DateTimeFormat("fr-FR", {
@@ -471,6 +495,24 @@ reviewed.addEventListener("change", async () => {
   renderReview(updatedSheet);
   inform(updatedSheet.reviewed ? "Fiche marquée comme relue." : "Fiche à relire.", reviewFeedback);
 });
+childSearch.addEventListener("input", renderOverview);
+function showSection(id) {
+  const section = roster.sections.find((item) => item.id === id) ?? roster.sections[0];
+  sectionId = section.id;
+  sectionSelect.value = sectionId;
+  sectionTitle.textContent = section.name;
+  children = roster.children.filter((child) => child.sectionId === sectionId && !child.archived);
+  selectedChild = children[0];
+  childSearch.value = "";
+  childSearch.disabled = children.length === 0;
+  showSheet();
+}
+
+sectionSelect.addEventListener("change", () => {
+  if (canDiscardDraft()) showSection(sectionSelect.value);
+  else sectionSelect.value = sectionId;
+});
+
 day.addEventListener("change", () => {
   if (!day.validity.valid || !canDiscardDraft()) {
     day.value = selectedDate;
@@ -479,6 +521,14 @@ day.addEventListener("change", () => {
   selectedDate = day.value;
   showSheet();
 });
-selectedDate = localDate(new Date());
+selectedDate = localDate();
 day.value = selectedDate;
-showSheet();
+try {
+  roster = readRoster();
+  fillSectionOptions(sectionSelect, roster.sections);
+  showSection(new URLSearchParams(location.search).get("section"));
+} catch {
+  sectionSelect.disabled = true;
+  childSearch.disabled = true;
+  searchEmpty.textContent = "Impossible de charger les effectifs. Vérifiez le stockage du navigateur puis rechargez la page.";
+}

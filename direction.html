@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f4f0e7">
+  <title>Direction — P’titPilot</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="transmissions.css">
+  <script src="effectifs.js" defer></script>
+  <script src="direction.js" defer></script>
+</head>
+<body class="transmissions">
+  <header class="app-header">
+    <div class="container app-header-inner">
+      <a class="brand app-brand" href="index.html">
+        <img src="favicon.svg" width="32" height="32" alt="">
+        P’titPilot
+      </a>
+      <a href="transmissions.html">Transmissions</a>
+    </div>
+  </header>
+  <main class="container workspace">
+    <div class="workspace-heading">
+      <div>
+        <h1>Espace direction</h1>
+        <p class="demo-note">Démo sans connexion. Utilisez des profils fictifs. Les changements sont enregistrés dans ce navigateur.</p>
+      </div>
+    </div>
+    <noscript><p>Activez JavaScript pour gérer les sections.</p></noscript>
+    <p id="direction-error" class="form-error" role="alert"></p>
+    <div class="direction-layout" id="direction-layout" hidden>
+      <section class="section-overview direction-sections" aria-labelledby="sections-heading">
+        <h2 id="sections-heading">Sections</h2>
+        <label for="managed-section">Choisir une section
+          <select id="managed-section"></select>
+        </label>
+        <form id="section-form" class="direction-form" autocomplete="off">
+          <label for="section-name">Nom de la nouvelle section
+            <input id="section-name" name="name" required maxlength="60" placeholder="Ex. Les Lucioles">
+          </label>
+          <button class="btn" type="submit">Créer la section</button>
+        </form>
+      </section>
+      <section class="direction-roster" aria-labelledby="roster-heading">
+        <div class="sheet-header">
+          <h2 id="roster-heading"></h2>
+          <p id="roster-count"></p>
+          <a id="open-transmissions" href="transmissions.html">Voir les transmissions de cette section</a>
+        </div>
+        <div class="sheet-section">
+          <h3>Ajouter un enfant</h3>
+          <form id="child-form" class="direction-form" autocomplete="off">
+            <div class="field-pair">
+              <label for="child-name">Prénom
+                <input id="child-name" name="name" required maxlength="60">
+              </label>
+              <label for="child-birth-date">Date de naissance
+                <input id="child-birth-date" name="birthDate" type="date" required>
+              </label>
+            </div>
+            <button class="btn" type="submit">Ajouter à la section</button>
+          </form>
+          <p id="direction-status" class="save-status" role="status"></p>
+        </div>
+        <div class="sheet-section">
+          <h3>Enfants inscrits</h3>
+          <p id="roster-empty">Aucun enfant inscrit dans cette section.</p>
+          <ul id="managed-children" class="direction-children"></ul>
+          <details id="archive-panel" hidden>
+            <summary id="archive-summary">Enfants retirés</summary>
+            <ul id="archived-children" class="direction-children"></ul>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

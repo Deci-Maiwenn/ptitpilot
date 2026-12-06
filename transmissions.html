@@ -9,6 +9,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="transmissions.css">
+  <script src="effectifs.js" defer></script>
   <script src="transmissions.js" defer></script>
 </head>
 <body class="transmissions">
@@ -18,13 +19,25 @@
         <img src="favicon.svg" width="32" height="32" alt="">
         P’titPilot
       </a>
-      <a href="index.html">Retour à l’accueil</a>
+      <a href="direction.html">Espace direction</a>
     </div>
   </header>
 
   <main class="container workspace">
-    <h1>Transmissions</h1>
-    <p class="demo-note">Démo avec des profils fictifs. Saisissez uniquement des exemples inventés.</p>
+    <div class="workspace-heading">
+      <div>
+        <h1>Transmissions</h1>
+        <p class="demo-note">Démo avec des profils fictifs. Saisissez uniquement des exemples inventés.</p>
+      </div>
+      <div class="workspace-filters">
+        <label for="active-section">Section
+          <select id="active-section"></select>
+        </label>
+        <label for="day">Date des transmissions
+          <input id="day" type="date" required>
+        </label>
+      </div>
+    </div>
     <noscript><p>Activez JavaScript pour ouvrir les fiches et enregistrer les transmissions.</p></noscript>
     <div class="workspace-grid">
       <section id="section-overview" class="section-overview" aria-labelledby="section-title">
@@ -33,15 +46,16 @@
             <h2 id="section-title" tabindex="-1">Ma section</h2>
             <p id="review-count" aria-live="polite"></p>
           </div>
-          <label for="day">Date des transmissions
-            <input id="day" type="date" required>
+          <label class="child-search" for="child-search">Rechercher un enfant
+            <input id="child-search" type="search" placeholder="Prénom" autocomplete="off" aria-controls="section-list">
           </label>
         </div>
         <p class="overview-help">Un tiret indique une catégorie sans saisie.</p>
+        <p id="search-empty" class="search-empty" role="status"></p>
         <ul id="section-list" class="section-list"></ul>
       </section>
 
-      <section class="day-sheet" aria-labelledby="sheet-title">
+      <section class="day-sheet" aria-labelledby="sheet-title" hidden>
         <div class="sheet-header">
           <a class="section-return" href="#section-overview">Retour à la vue de section</a>
           <h2 id="sheet-title" tabindex="-1">Fiche de la journée</h2>
