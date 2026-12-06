@@ -292,6 +292,13 @@
   background: var(--sage-100);
 }
 
+.child-summary > div:last-child {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
 .is-selected .child-summary > div:not(.has-value) {
   background: var(--surface);
 }
@@ -330,7 +337,6 @@
 }
 
 .child-actions .text-button:last-child {
-  grid-column: 1 / -1;
   border-color: transparent;
   background: transparent;
   text-decoration: underline;
@@ -369,6 +375,15 @@
 #arrival-summary {
   white-space: pre-line;
   overflow-wrap: anywhere;
+}
+
+#departure-summary {
+  margin: 0.75rem 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
+#departure-form input {
+  max-width: 13rem;
 }
 
 .transmissions label {

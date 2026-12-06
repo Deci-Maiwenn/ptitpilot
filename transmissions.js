@@ -12,6 +12,9 @@ const sheetTitle = document.querySelector("#sheet-title");
 const reviewed = document.querySelector("#reviewed");
 const arrivalForm = document.querySelector("#arrival-form");
 const arrivalEditor = document.querySelector("#arrival-editor");
+const departureForm = document.querySelector("#departure-form");
+const departureEditor = document.querySelector("#departure-editor");
+const departureTime = departureForm.elements.namedItem("time");
 const eventForm = document.querySelector("#event-form");
 const eventEditor = document.querySelector("#event-editor");
 const eventType = document.querySelector("#event-type");
@@ -20,9 +23,11 @@ const feedback = document.querySelector("#feedback");
 const arrivalFeedback = document.querySelector("#arrival-feedback");
 const eventFeedback = document.querySelector("#event-feedback");
 const reviewFeedback = document.querySelector("#review-feedback");
-const feedbackRegions = [feedback, arrivalFeedback, eventFeedback, reviewFeedback];
+const departureFeedback = document.querySelector("#departure-feedback");
+const feedbackRegions = [feedback, arrivalFeedback, eventFeedback, reviewFeedback, departureFeedback];
 const arrivalError = document.querySelector("#arrival-error");
 const eventError = document.querySelector("#event-error");
+const departureError = document.querySelector("#departure-error");
 const cancelEdit = document.querySelector("#cancel-edit");
 const category = {
   activity: { title: "Activité", note: "Activité et anecdote" },
@@ -42,6 +47,7 @@ let selectedChild;
 let selectedDate;
 let arrivalDraft = false;
 let eventDraft = false;
+let departureDraft = false;
 let saving = false;
 
 function readStorage() {
@@ -143,11 +149,33 @@ function protectUnsavedPage(event) {
 }
 
 function updateExitGuard() {
-  if (arrivalDraft || eventDraft) {
+  if (hasDraft()) {
     window.addEventListener("beforeunload", protectUnsavedPage);
   } else {
     window.removeEventListener("beforeunload", protectUnsavedPage);
   }
+}
+
+function hasDraft() {
+  return arrivalDraft || eventDraft || departureDraft;
+}
+
+function renderDeparture(time) {
+  document.querySelector("#departure-summary").textContent = time
+    ? `Départ à ${clockText(time)}`
+    : "Aucun départ renseigné.";
+  document.querySelector("#departure-action").textContent = time ? "Modifier le départ" : "Noter le départ";
+  departureTime.value = time ?? "";
+  departureDraft = false;
+  clearFieldError(departureForm, departureError);
+  updateExitGuard();
+}
+
+function prefillDeparture() {
+  if (!selectedChild || departureDraft) return;
+  const now = new Date();
+  departureTime.value = currentSheet().departure
+    ?? (selectedDate === localDate(now) ? now.toTimeString().slice(0, 5) : "");
 }
 
 function renderArrival(arrival) {
@@ -255,7 +283,7 @@ function hasEntries(sheet) {
 }
 
 function canDiscardDraft() {
-  return !saving && (!(arrivalDraft || eventDraft) || window.confirm("Quitter cette saisie sans l’enregistrer ?"));
+  return !saving && (!hasDraft() || window.confirm("Quitter cette saisie sans l’enregistrer ?"));
 }
 
 function openSheet(child, target) {
@@ -270,6 +298,11 @@ function openSheet(child, target) {
   }
   if (target) {
     target.open = true;
+    if (target === departureEditor) {
+      prefillDeparture();
+      departureTime.focus();
+      return;
+    }
     target.querySelector("summary").focus();
     return;
   }
@@ -308,7 +341,7 @@ function renderOverview() {
     status.className = "child-status";
     status.classList.toggle("has-review", Boolean(sheet.reviewed));
     status.classList.toggle("needs-review", !sheet.reviewed && hasEntries(sheet));
-    status.textContent = sheet.reviewed ? "Relue" : hasEntries(sheet) ? "À relire" : "Aucune saisie";
+    status.textContent = sheet.reviewed ? "Relue" : hasEntries(sheet) ? "À relire" : sheet.departure ? "Départ noté" : "Aucune saisie";
     header.append(initial, heading, status);
 
     const summary = document.createElement("dl");
@@ -319,7 +352,8 @@ function renderOverview() {
       ["Sieste", sheet.events.filter((entry) => entry.type === "nap").length],
       ["Repas", sheet.events.filter((entry) => entry.type === "meal").length],
       ["Goûter", sheet.events.filter((entry) => entry.type === "snack").length],
-      ["Infos", sheet.events.filter((entry) => entry.type === "extra").length]
+      ["Infos", sheet.events.filter((entry) => entry.type === "extra").length],
+      ["Départ", sheet.departure ? clockText(sheet.departure) : "—"]
     ];
     for (const [label, value] of fields) {
       const field = document.createElement("div");
@@ -339,6 +373,7 @@ function renderOverview() {
     for (const [label, target] of [
       [sheet.arrival ? "Modifier l’accueil" : "Noter l’accueil", arrivalEditor],
       ["Ajouter une note", eventEditor],
+      [sheet.departure ? "Modifier le départ" : "Noter le départ", departureEditor],
       ["Voir la fiche", null]
     ]) {
       const button = document.createElement("button");
@@ -372,6 +407,7 @@ function showSheet() {
   daySheet.hidden = !selectedChild;
   if (!selectedChild) {
     arrivalDraft = false;
+    departureDraft = false;
     resetEventEditor();
     renderOverview();
     return;
@@ -387,8 +423,10 @@ function showSheet() {
   }
   const sheet = currentSheet();
   arrivalEditor.open = false;
+  departureEditor.open = false;
   resetEventEditor();
   renderArrival(sheet.arrival);
+  renderDeparture(sheet.departure);
   renderEvents(sheet.events);
   renderReview(sheet);
   inform(storedDataError ? "Les anciennes saisies de démonstration sont illisibles dans ce navigateur." : "");
@@ -407,10 +445,18 @@ arrivalForm.addEventListener("submit", async (event) => {
     return;
   }
   let changed = false;
+  let afterDeparture = false;
   const sheet = await save((previous) => {
+    if (previous.departure && arrival.time > previous.departure) {
+      afterDeparture = true;
+      return null;
+    }
     changed = !sameFields(previous.arrival, arrival);
     return changed ? { ...previous, arrival, reviewed: false } : previous;
   }, arrivalFeedback);
+  if (afterDeparture) {
+    reportFieldError(arrivalForm.elements.namedItem("time"), arrivalError, "L’arrivée doit être à la même heure que le départ ou avant.");
+  }
   if (!sheet) return;
   renderArrival(arrival);
   if (!eventDraft) renderEvents(sheet.events);
@@ -418,6 +464,36 @@ arrivalForm.addEventListener("submit", async (event) => {
   arrivalEditor.open = false;
   arrivalEditor.querySelector("summary").focus();
   inform(changed ? "Accueil enregistré." : "Accueil inchangé.", arrivalFeedback);
+});
+
+departureEditor.addEventListener("toggle", () => {
+  if (departureEditor.open) prefillDeparture();
+});
+departureForm.addEventListener("input", () => {
+  departureDraft = true;
+  clearFieldError(departureForm, departureError);
+  updateExitGuard();
+});
+departureForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const time = departureTime.value;
+  let beforeArrival = false;
+  const sheet = await save((previous) => {
+    if (previous.arrival && time < previous.arrival.time) {
+      beforeArrival = true;
+      return null;
+    }
+    return { ...previous, departure: time };
+  }, departureFeedback);
+  if (beforeArrival) {
+    reportFieldError(departureTime, departureError, "Le départ doit être à la même heure que l’arrivée ou après.");
+  }
+  if (!sheet) return;
+  renderDeparture(sheet.departure);
+  renderReview(sheet);
+  departureEditor.open = false;
+  departureEditor.querySelector("summary").focus();
+  inform("Départ enregistré.", departureFeedback);
 });
 
 eventForm.addEventListener("input", () => {
@@ -469,7 +545,7 @@ cancelEdit.addEventListener("click", () => {
 });
 reviewed.addEventListener("change", async () => {
   const sheet = currentSheet();
-  if (arrivalDraft || eventDraft) {
+  if (hasDraft()) {
     reviewed.checked = Boolean(sheet.reviewed);
     inform("Enregistrez les modifications en cours avant de confirmer la relecture.", reviewFeedback);
     return;

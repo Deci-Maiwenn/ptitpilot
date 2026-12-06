@@ -70,7 +70,7 @@
             <form id="arrival-form" aria-labelledby="arrival-title arrival-context" autocomplete="off">
               <p id="arrival-context" class="entry-context" data-entry-context></p>
               <div class="field-pair">
-                <label>Heure d’arrivée<input name="time" type="time" required></label>
+                <label>Heure d’arrivée<input name="time" type="time" aria-describedby="arrival-error" required></label>
                 <label>État général
                   <select name="wellbeing">
                     <option>R.A.S.</option>
@@ -132,13 +132,26 @@
           <ol id="event-list" class="event-list" aria-label="Transmissions de la journée"></ol>
         </section>
         <section class="sheet-section sheet-review" aria-labelledby="review-title">
-          <h3 id="review-title">Avant le départ</h3>
+          <h3 id="review-title">Relecture et départ</h3>
           <p>Relisez l’accueil et les notes de la journée avant de cocher la fiche.</p>
           <label class="review-control">
             <input id="reviewed" type="checkbox" disabled>
             Fiche relue
           </label>
           <p id="review-feedback" class="save-status" role="status"></p>
+          <p id="departure-summary">Aucun départ renseigné.</p>
+          <details id="departure-editor">
+            <summary><span id="departure-action">Noter le départ</span></summary>
+            <form id="departure-form" aria-labelledby="departure-context departure-time-label" autocomplete="off">
+              <p id="departure-context" class="entry-context" data-entry-context></p>
+              <label><span id="departure-time-label">Heure de départ</span>
+                <input name="time" type="time" aria-describedby="departure-error" required>
+              </label>
+              <p id="departure-error" class="form-error" role="alert"></p>
+              <button class="btn" type="submit">Enregistrer le départ</button>
+            </form>
+          </details>
+          <p id="departure-feedback" class="save-status" role="status"></p>
         </section>
       </section>
     </div>
