@@ -202,11 +202,17 @@
   </footer>
 
   <dialog id="fenetre-contact" class="contact-dialog" aria-labelledby="titre-contact" aria-describedby="texte-contact">
-    <h2 id="titre-contact">Contacter P’titPilot</h2>
+    <div class="contact-dialog-header">
+      <h2 id="titre-contact">Contacter P’titPilot</h2>
+      <form method="dialog">
+        <button class="contact-close" type="submit" aria-label="Fermer" autofocus>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </form>
+    </div>
     <p id="texte-contact">Pour toute question sur P’titPilot ou sur la démo, écrivez-nous à <a href="mailto:contact@ptitpilot.fr">contact@ptitpilot.fr</a>.</p>
-    <form method="dialog">
-      <button class="btn btn--ghost" type="submit" autofocus>Fermer</button>
-    </form>
   </dialog>
 
   <script>
