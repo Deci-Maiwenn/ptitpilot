@@ -290,6 +290,39 @@ a {
   color: var(--sage-900);
 }
 
+.demo-shot {
+  width: 100%;
+  margin: 0 0 0.85rem;
+}
+
+.demo-shot-frame {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.54;
+  padding: 0.45rem;
+  overflow: hidden;
+  background: var(--sage-50);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.demo-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: 100%;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+.demo-shot figcaption {
+  margin-top: 0.4rem;
+  color: var(--sage-800);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
 .demo-card p {
   margin: 0 0 0.75rem;
   color: var(--muted);
