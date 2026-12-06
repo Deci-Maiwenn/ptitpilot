@@ -609,7 +609,8 @@ a {
   list-style: none;
 }
 
-.footer-links a {
+.footer-links a,
+.footer-contact {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -618,6 +619,37 @@ a {
   font-size: 0.9375rem;
   line-height: 1.4;
   text-underline-offset: 0.18em;
+}
+
+.footer-contact {
+  border: 0;
+  background: transparent;
+  padding-inline: 0;
+  font-family: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.contact-dialog {
+  width: min(28rem, calc(100% - 2rem));
+  padding: clamp(1.2rem, 5vw, 2rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.contact-dialog::backdrop {
+  background: rgba(var(--ink-rgb), 0.52);
+}
+
+.contact-dialog h2 {
+  font-size: clamp(1.35rem, 4vw, 1.75rem);
+}
+
+.contact-dialog a {
+  overflow-wrap: anywhere;
 }
 
 @media (min-width: 720px) {

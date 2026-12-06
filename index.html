@@ -194,12 +194,24 @@
           <h2>Liens utiles</h2>
           <ul class="footer-links">
             <li><a href="transmissions-en-creche.html">Comment faire les transmissions en crèche ?</a></li>
-            <li><a href="contact.html" target="_blank" rel="noopener" aria-label="Contact (nouvel onglet)">Contact</a></li>
+            <li><button id="ouvrir-contact" class="footer-contact" type="button" aria-haspopup="dialog" aria-controls="fenetre-contact">Contact</button></li>
           </ul>
         </div>
       </nav>
     </div>
   </footer>
 
+  <dialog id="fenetre-contact" class="contact-dialog" aria-labelledby="titre-contact" aria-describedby="texte-contact">
+    <h2 id="titre-contact">Contacter P’titPilot</h2>
+    <p id="texte-contact">Pour toute question sur P’titPilot ou sur la démo, écrivez-nous à <a href="mailto:contact@ptitpilot.fr">contact@ptitpilot.fr</a>.</p>
+    <form method="dialog">
+      <button class="btn btn--ghost" type="submit" autofocus>Fermer</button>
+    </form>
+  </dialog>
+
+  <script>
+    const contactDialog = document.querySelector("#fenetre-contact");
+    document.querySelector("#ouvrir-contact").addEventListener("click", () => contactDialog.showModal());
+  </script>
 </body>
 </html>
