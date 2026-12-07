@@ -59,13 +59,17 @@
         <div class="section-toolbar">
           <div>
             <h2 id="section-title" tabindex="-1">Ma section</h2>
-            <p id="review-count" aria-live="polite"></p>
+            <div role="status">
+              <p id="presence-count"></p>
+              <p id="completion-count"></p>
+            </div>
           </div>
           <label class="child-search" for="child-search">Rechercher un enfant
             <input id="child-search" type="search" placeholder="Prénom" autocomplete="off" aria-controls="section-list">
           </label>
         </div>
-        <p class="overview-help">Un tiret indique une catégorie sans saisie.</p>
+        <p class="overview-help">Choisissez une tuile pour ouvrir sa rubrique. Un tiret indique une information à renseigner ou à confirmer.</p>
+        <p id="attendance-feedback" class="save-status" role="status"></p>
         <p id="search-empty" class="search-empty" role="status"></p>
         <ul id="section-list" class="section-list"></ul>
       </section>
@@ -75,9 +79,11 @@
           <a class="section-return" href="#section-overview">Retour à la vue de section</a>
           <h2 id="sheet-title" tabindex="-1">Fiche de la journée</h2>
           <p id="sheet-date"></p>
+          <p id="sheet-absence" hidden>Absent pour cette journée</p>
+          <button id="absence-action" class="text-button" type="button">Noter l’absence</button>
           <p id="feedback" class="save-status" role="status"></p>
         </div>
-        <section class="sheet-section" aria-labelledby="arrival-title">
+        <section class="sheet-section" aria-labelledby="arrival-title" data-present-only>
           <h3 id="arrival-title">Accueil du matin</h3>
           <p id="arrival-summary">Aucun accueil renseigné.</p>
           <details id="arrival-editor">
@@ -113,8 +119,10 @@
           <p id="arrival-feedback" class="save-status" role="status"></p>
         </section>
 
-        <section class="sheet-section" aria-labelledby="events-title">
-          <h3 id="events-title">Dans la journée</h3>
+        <section class="sheet-section" aria-labelledby="events-title" data-present-only>
+          <h3 id="events-title" tabindex="-1">Dans la journée</h3>
+          <button id="show-all-events" class="text-button" type="button" hidden>Voir toutes les notes</button>
+          <button id="resolve-category" class="text-button" type="button" hidden>Confirmer qu’il n’y a rien à noter</button>
           <details id="event-editor">
             <summary><span id="event-action">Ajouter une transmission</span></summary>
             <form id="event-form" aria-labelledby="events-title event-context" autocomplete="off">
@@ -146,14 +154,9 @@
           <p id="empty-events">Les transmissions ajoutées apparaîtront ici par heure.</p>
           <ol id="event-list" class="event-list" aria-label="Transmissions de la journée"></ol>
         </section>
-        <section class="sheet-section sheet-review" aria-labelledby="review-title">
-          <h3 id="review-title">Relecture et départ</h3>
-          <p>Relisez l’accueil et les notes de la journée avant de cocher la fiche.</p>
-          <label class="review-control">
-            <input id="reviewed" type="checkbox" disabled>
-            Fiche relue
-          </label>
-          <p id="review-feedback" class="save-status" role="status"></p>
+        <section class="sheet-section sheet-departure" aria-labelledby="departure-title" data-present-only>
+          <h3 id="departure-title">Fiche et départ</h3>
+          <p id="sheet-completion"></p>
           <p id="departure-summary">Aucun départ renseigné.</p>
           <details id="departure-editor">
             <summary><span id="departure-action">Noter le départ</span></summary>
