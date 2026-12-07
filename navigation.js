@@ -12,7 +12,10 @@ document.addEventListener("click", (event) => {
 siteMenu.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && siteMenu.open) {
     event.preventDefault();
-    siteMenu.open = false;
-    menuTrigger.focus();
+    const openSubmenu = event.target.closest(".site-submenu[open]");
+    const openMenu = openSubmenu || siteMenu;
+    const trigger = openSubmenu ? openSubmenu.querySelector("summary") : menuTrigger;
+    openMenu.open = false;
+    trigger.focus();
   }
 });

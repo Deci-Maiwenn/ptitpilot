@@ -167,13 +167,16 @@ a {
   align-items: center;
   gap: 0.55rem;
   min-height: 44px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.site-menu > summary {
   padding: 0.45rem 0.85rem;
   border: 1px solid var(--sage-500);
   border-radius: var(--radius-small);
   color: var(--sage-800);
   font-weight: 650;
-  list-style: none;
-  cursor: pointer;
 }
 
 .site-menu summary::-webkit-details-marker {
@@ -182,6 +185,7 @@ a {
 
 .site-menu summary::after {
   content: "";
+  flex: none;
   width: 0.45rem;
   height: 0.45rem;
   margin-bottom: 0.22rem;
@@ -190,16 +194,17 @@ a {
   transform: rotate(45deg);
 }
 
-.site-menu[open] summary::after {
+.site-menu details[open] > summary::after,
+.site-menu[open] > summary::after {
   margin-block: 0.22rem 0;
   transform: rotate(225deg);
 }
 
-.app-header .site-menu summary {
+.app-header .site-menu > summary {
   color: var(--ivory);
 }
 
-.app-header .site-menu summary:focus-visible {
+.app-header .site-menu > summary:focus-visible {
   outline-color: var(--ivory);
 }
 
@@ -223,7 +228,8 @@ a {
   list-style: none;
 }
 
-.site-menu .site-menu-panel a {
+.site-menu .site-menu-panel a,
+.site-submenu > summary {
   display: flex;
   align-items: center;
   min-height: 44px;
@@ -233,7 +239,17 @@ a {
   text-decoration: none;
 }
 
-.site-menu .site-menu-panel a:is(:hover, [aria-current]) {
+.site-submenu > summary {
+  justify-content: space-between;
+  font-weight: 650;
+}
+
+.site-submenu > ul {
+  padding-inline-start: 0.9rem;
+}
+
+.site-menu .site-menu-panel a:is(:hover, [aria-current]),
+.site-submenu > summary:hover {
   background: var(--sage-100);
 }
 
@@ -241,7 +257,8 @@ a {
   font-weight: 700;
 }
 
-.site-menu .site-menu-panel a:focus-visible {
+.site-menu .site-menu-panel a:focus-visible,
+.site-submenu > summary:focus-visible {
   outline: 2px solid var(--sage-800);
   outline-offset: -2px;
 }
