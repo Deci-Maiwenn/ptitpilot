@@ -346,9 +346,9 @@ a {
 
 .hero--photo {
   display: grid;
-  align-items: end;
+  align-items: start;
   min-height: clamp(20rem, 34vw, 29rem);
-  padding-block: 3.5rem 1.75rem;
+  padding-block: 1.75rem 3.5rem;
   text-align: left;
   background:
     linear-gradient(180deg, rgb(244 240 231 / 82%), rgb(244 240 231 / 72%)),
