@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="activites.css">
   <script src="effectifs.js" defer></script>
   <script src="activites.js" defer></script>
+  <script src="navigation.js" defer></script>
 </head>
 <body class="transmissions">
   <header class="app-header">
@@ -20,10 +21,21 @@
         <img src="favicon.svg" width="32" height="32" alt="">
         P’titPilot
       </a>
-      <nav class="app-nav" aria-label="Dans l’application">
-        <a href="transmissions.html" id="activity-transmissions">Transmissions</a>
-        <a href="activites.html" aria-current="page">Activités</a>
-      </nav>
+      <details class="site-menu">
+        <summary>Menu</summary>
+        <nav class="site-menu-panel" aria-label="Navigation principale">
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="index.html#demos">Essayer les démos</a></li>
+            <li><a href="transmissions.html" id="activity-transmissions">Transmissions</a></li>
+            <li><a href="activites.html" aria-current="page">Activités</a></li>
+            <li><a href="direction.html">Espace direction</a></li>
+            <li><a href="transmissions-en-creche.html">Guide des transmissions</a></li>
+            <li><a href="activites-en-creche.html">Guide des activités</a></li>
+            <li><a href="index.html#liste-attente">Liste d’attente</a></li>
+          </ul>
+        </nav>
+      </details>
     </div>
   </header>
   <main class="container workspace">

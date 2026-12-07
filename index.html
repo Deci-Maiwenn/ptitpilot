@@ -14,6 +14,7 @@
   <meta name="theme-color" content="#F4F0E7">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <script src="navigation.js" defer></script>
 </head>
 <body>
 
@@ -21,7 +22,24 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#haut-de-page">P'titPilot</a>
-      <a class="btn btn--ghost" href="#liste-attente">Prévenez-moi du lancement</a>
+      <div class="header-actions">
+        <a class="btn btn--ghost" href="#liste-attente">Prévenez-moi du lancement</a>
+        <details class="site-menu">
+          <summary>Menu</summary>
+          <nav class="site-menu-panel" aria-label="Navigation principale">
+            <ul>
+              <li><a href="index.html" aria-current="page">Accueil</a></li>
+              <li><a href="#demos">Essayer les démos</a></li>
+              <li><a href="transmissions.html">Transmissions</a></li>
+              <li><a href="activites.html">Activités</a></li>
+              <li><a href="direction.html">Espace direction</a></li>
+              <li><a href="transmissions-en-creche.html">Guide des transmissions</a></li>
+              <li><a href="activites-en-creche.html">Guide des activités</a></li>
+              <li><a href="#liste-attente">Liste d’attente</a></li>
+            </ul>
+          </nav>
+        </details>
+      </div>
     </div>
   </header>
 

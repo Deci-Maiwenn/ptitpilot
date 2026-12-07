@@ -147,6 +147,111 @@ a {
   color: var(--sage-700);
 }
 
+.app-header {
+  position: relative;
+  z-index: 20;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.site-menu {
+  position: relative;
+}
+
+.site-menu summary {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--sage-500);
+  border-radius: var(--radius-small);
+  color: var(--sage-800);
+  font-weight: 650;
+  list-style: none;
+  cursor: pointer;
+}
+
+.site-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.site-menu summary::after {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-bottom: 0.22rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+.site-menu[open] summary::after {
+  margin-block: 0.22rem 0;
+  transform: rotate(225deg);
+}
+
+.app-header .site-menu summary {
+  color: var(--ivory);
+}
+
+.app-header .site-menu summary:focus-visible {
+  outline-color: var(--ivory);
+}
+
+.site-menu-panel {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  right: 0;
+  width: min(16rem, calc(100vw - 2.5rem));
+  max-height: min(25rem, calc(100dvh - 5rem));
+  overflow: auto;
+  padding: 0.35rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.site-menu-panel ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.site-menu .site-menu-panel a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.4rem 0.7rem;
+  border-radius: 6px;
+  color: var(--sage-900);
+  text-decoration: none;
+}
+
+.site-menu .site-menu-panel a:is(:hover, [aria-current]) {
+  background: var(--sage-100);
+}
+
+.site-menu .site-menu-panel a[aria-current] {
+  font-weight: 700;
+}
+
+.site-menu .site-menu-panel a:focus-visible {
+  outline: 2px solid var(--sage-800);
+  outline-offset: -2px;
+}
+
+@media (max-width: 479px) {
+  .header-actions > .btn {
+    display: none;
+  }
+}
+
 /* --- Boutons -------------------------------------------------------------- */
 
 .btn {
