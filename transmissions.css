@@ -44,7 +44,20 @@
 
 .workspace-filters {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.65rem;
+  min-width: 0;
+}
+
+.workspace-filters label {
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+
+#day {
+  width: auto;
+  max-width: 100%;
+  justify-self: stretch;
 }
 
 .workspace h1 {
