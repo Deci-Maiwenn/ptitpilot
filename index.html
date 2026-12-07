@@ -21,7 +21,17 @@
   <!-- En-tête -->
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#haut-de-page">P'titPilot</a>
+      <a class="brand" href="#haut-de-page">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" focusable="false">
+            <g transform="translate(-3.6 0)">
+              <path fill="var(--sage-300)" d="M30 2 9.5 9.5 18 15.5Z"/>
+              <path fill="var(--ivory)" d="M30 2 18 15.5 12.5 29Z"/>
+            </g>
+          </svg>
+        </span>
+        P'titPilot
+      </a>
       <div class="header-actions">
         <a class="btn btn--ghost" href="#liste-attente">Prévenez-moi du lancement</a>
         <details class="site-menu">
@@ -52,24 +62,10 @@
   <main id="haut-de-page">
 
     <!-- Haut de page -->
-    <section class="hero">
+    <section class="hero hero--photo">
       <div class="container hero-inner">
-        <div class="hero-title">
-          <span class="hero-logo" aria-hidden="true">
-            <svg viewBox="0 0 32 32" focusable="false">
-              <g transform="translate(-3.6 0)">
-                <!-- Aile éloignée -->
-                <path fill="var(--sage-300)" d="M30 2 9.5 9.5 18 15.5Z"/>
-                <!-- Aile proche -->
-                <path fill="var(--ivory)" d="M30 2 18 15.5 12.5 29Z"/>
-              </g>
-            </svg>
-          </span>
-          <span class="hero-name">P'titPilot</span>
-        </div>
-        <h1 class="hero-tagline">Une application de transmissions en crèche</h1>
-        <p class="hero-text">Avec P’titPilot, centralisez les transmissions de chaque enfant et repérez les fiches à compléter avant l’arrivée des parents. Trouvez aussi des idées d’activités adaptées à l’âge du groupe, au temps disponible et au matériel à portée de main.</p>
-        <a class="btn" href="#liste-attente">Prévenez-moi du lancement</a>
+        <h1 class="hero-tagline">Moins de temps à chercher les notes et les idées d’activités, plus de temps auprès des enfants.</h1>
+        <a class="btn" href="#liste-attente">Liste d’attente</a>
       </div>
     </section>
 
